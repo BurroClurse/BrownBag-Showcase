@@ -17,12 +17,12 @@ It reads your prescriptions, allergies and pharmacy pickups (fills) from your he
 It's a web app built on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART). For now it only works with made-up test patients.
 
 <p>
-<img src="assets/readme-home.png" width="160" alt="Home for test patient Riley R.: the Brown Bag logo, Show my QR code, My medicines (9), a link that says Your records don't agree on 3 things, and More options.">
+<img src="assets/readme-home.png" width="160" alt="Home for a test patient: the Brown Bag logo, Show my QR code, My medicines (9), a link that says Your records don't agree on 3 things, and More options.">
 <img src="assets/readme-qr.png" width="160" alt="The QR code screen: Show this to the person checking your medicines, See what's inside, a large QR code, then After they scan it, tell them this code, with the 6-digit code blurred until Tap to show the code, and a Close button.">
-<img src="assets/readme-staff.png" width="160" alt="The staff page for Riley Reconcile: under Medicines (9), the part Records disagree: ask the patient (3), with atorvastatin from the SMART sandbox (Records say: current) and from Valley Clinic (Records say: stopped).">
+<img src="assets/readme-staff.png" width="160" alt="The staff page for a test patient: under Medicines (9), the part Records disagree: ask the patient (3), with atorvastatin from the SMART sandbox (Records say: current) and from Valley Clinic (Records say: stopped).">
 </p>
 
-<sub>Left to right: the patient's home screen, the QR code screen (the 6-digit code stays hidden until tapped), and the page the healthcare worker or pharmacist sees. The test patient in them, Riley, is now called Miley Reconcyrus.</sub>
+<sub>Left to right: the patient's home screen, the QR code screen (the 6-digit code stays hidden until tapped), and the page the healthcare worker or pharmacist sees.</sub>
 
 **It sorts out lists that don't match (medication reconciliation).** Brown Bag combines the lists from every source into one. The same medicine from two sources shows once. It's matched by RxNorm code (the national code for each medicine), ingredients and form, and the card keeps what each source said. When sources disagree, the patient answers one question at a time, or picks "I'm not sure". The person checking sees what's still unsettled first, with each source's version and date. The second source in the screenshots is a made-up test clinic.
 
@@ -36,14 +36,16 @@ It's a web app built on SMART on FHIR R4, the [standards](#standards) for health
 
 **The patient**
 - They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.
+- With no health record to connect yet, they can start the list by hand with their name and birth date. It works like any other list, and records connected later join it, so nothing is typed twice.
+- If records arrive with a different name or birth date from the list, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged. Each card says where it came from, with the brand name, pharmacy pickups and when it was last prescribed.
 - They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
 - Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
-- **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead.
+- **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.
 - **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, and says plainly what stays elsewhere.
 
 **The person checking medicines**
-- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first.
+- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first. A list started by hand says the patient typed the name and birth date.
 - **Save as FHIR file** saves an International Patient Summary (IPS), a standard file other health systems can open.
 
 ## Standards
@@ -81,17 +83,17 @@ It's a SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a pub
 
 ### Reads
 
-Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance). It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. A second source has to match the patient's name and birth date. Same-class notes come from a drug class table kept on the phone, built from RxClass. Nothing is written back.
+Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance). It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. Records join the list only when their patient has the same name and birth date, or the patient says they're theirs. Until then they're held in memory, never saved. Same-class notes come from a drug class table kept on the phone, built from RxClass. Nothing is written back.
 
 ### Storage and the lock
 
-The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption.
+The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption. A list started by hand is saved under a private ID that never leaves the phone, and moves to the patient's record when records join.
 
 Deleting switches off health links and revokes sign-ins (OAuth 2.0 token revocation) before it erases the encrypted data.
 
 ### The QR code
 
-The health link is a SMART Health Link: a web address and a key. Brown Bag locks two files with that key (AES-GCM, as JWE), the IPS and its own list, and puts them on a public demo host. The host asks for the 6-digit code first and never gets the key. Staff can open the files until 11:59 PM the day after the link is made, or until it's switched off. It's for sandbox patients only.
+The health link is a SMART Health Link: a web address and a key. Brown Bag locks two files with that key (AES-GCM, as JWE), the IPS and its own list, and puts them on a public demo host. The host asks for the 6-digit code first and never gets the key. Staff can open the files until 11:59 PM the day after the link is made, or until it's switched off. It's for sandbox patients only. The phone keeps a short hash of what each link holds, so it can tell the patient when the list has changed since.
 
 The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
 
