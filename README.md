@@ -1,31 +1,117 @@
-# SMART Patient App
+# Brown Bag
 
-A patient-facing SMART on FHIR app for GitHub Pages. The patient signs in against the SMART Health IT R4 sandbox. The app builds an International Patient Summary from that record and can create a SMART Health Link for it.
+**This is a showcase page.** Brown Bag can't be used here. It shows what the app does in screenshots. The app and its code are private.
 
-## Files
+**Every pill bottle, without the bag.**
 
-| File | Purpose |
+<img src="assets/BrownBagLogoReadme.png" alt="Brown Bag logo" width="320">
+
+Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it.
+
+It's named after the "brown bag" review pharmacists and doctors do: you put every pill bottle, vitamin and over-the-counter medicine you take in a bag and bring it in to go through together.
+
+It reads your prescriptions, allergies and pharmacy pickups (fills) from your health records, and you add anything you buy over the counter. There are two QR codes:
+- **The health link** (a SMART Health Link), which other health apps can open too. It needs signal.
+- **The backup code**, which holds the locked list itself, for when your phone has no signal.
+
+It's a web app built on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART). For now it only works with made-up test patients.
+
+<p>
+<img src="assets/readme-home.png" width="160" alt="Home for test patient Riley R.: the Brown Bag logo, Show my QR code, My medicines (9), a link that says Your records don't agree on 3 things, and More options.">
+<img src="assets/readme-qr.png" width="160" alt="The QR code screen: Show this to the person checking your medicines, See what's inside, a large QR code, then After they scan it, tell them this code, with the 6-digit code blurred until Tap to show the code, and a Close button.">
+<img src="assets/readme-staff.png" width="160" alt="The staff page for Riley Reconcile: under Medicines (9), the part Records disagree: ask the patient (3), with atorvastatin from the SMART sandbox (Records say: current) and from Valley Clinic (Records say: stopped).">
+</p>
+
+<sub>Left to right: the patient's home screen, the QR code screen (the 6-digit code stays hidden until tapped), and the page the healthcare worker or pharmacist sees. The test patient in them, Riley, is now called Miley Reconcyrus.</sub>
+
+**It sorts out lists that don't match (medication reconciliation).** Brown Bag combines the lists from every source into one. The same medicine from two sources shows once. It's matched by RxNorm code (the national code for each medicine), ingredients and form, and the card keeps what each source said. When sources disagree, the patient answers one question at a time, or picks "I'm not sure". The person checking sees what's still unsettled first, with each source's version and date. The second source in the screenshots is a made-up test clinic.
+
+**Is it safe?**
+- The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
+- Whoever scans the QR code also needs the 6-digit code the patient tells them.
+- Brown Bag has no server of its own. The health link opens a locked copy of the list on a public demo server, which can't read it.
+- Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.
+
+## Front end: what people see
+
+**The patient**
+- They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.
+- **My medicines** shows allergies first, then the medicines from every source, merged. Each card says where it came from, with the brand name, pharmacy pickups and when it was last prescribed.
+- They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
+- **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead.
+
+**The person checking medicines**
+- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. What the sources disagree on comes first.
+- **Save as FHIR file** saves an International Patient Summary (IPS), a standard file other health systems can open.
+
+## Standards
+
+The health and security standards Brown Bag uses, for reviewers and developers.
+
+| <small>Health data</small> | <small>Used for</small> |
 | --- | --- |
-| `index.html` | App home and OAuth redirect target. Shows an International Patient Summary and can create a SMART Health Link. |
-| `launch.html` | Patient standalone launch. Calls `FHIR.oauth2.authorize()`. |
-| `health.html` | Static hosting smoke check. |
-| `.nojekyll` | Serves the files as-is on GitHub Pages. |
-| `README.md` | Publishing instructions and how to sign in. |
+| <small>[HL7 FHIR](https://hl7.org/fhir/R4/) R4</small> | <small>[Reads](#reads), [the QR code](#the-qr-code), [the FHIR file](#the-fhir-file)</small> |
+| <small>[SMART App Launch](https://hl7.org/fhir/smart-app-launch/) 2, v2 scopes (v1 for older servers)</small> | <small>[Sign-in](#sign-in): a standalone patient launch</small> |
+| <small>[US Core](https://hl7.org/fhir/us/core/), [CARIN Blue Button](https://hl7.org/fhir/us/carin-bb/)</small> | <small>The records and claims it [reads](#reads)</small> |
+| <small>[IPS](https://hl7.org/fhir/uv/ips/) 2.0.1</small> | <small>[The FHIR file](#the-fhir-file)</small> |
+| <small>[SMART Health Cards and Links](https://spec.smarthealth.cards/)</small> | <small>Ideas from Cards for [the QR code](#the-qr-code)'s trimmed Bundle, and Links for [the health link](#the-qr-code)</small> |
+| <small>RxNorm, NDC, SNOMED CT, LOINC, UCUM</small> | <small>Medicine, package, allergy, document and unit codes</small> |
 
-## Publish and verify
-
-1. Put these files, including `.nojekyll`, at the root of a GitHub project repository and push them to `main`.
-2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then **main** and **/(root)**. Save.
-3. After deployment, open `launch.html` and sign in as a patient. The app opens `index.html` and shows the summary sections. **Create health link** encrypts the summary, hosts it on the public [SHL demo API](https://api.vaxx.link), and shows a QR code you can scan right away.
-
-| Page | Default GitHub Pages URL |
+| <small>Security and access</small> | <small>Used for</small> |
 | --- | --- |
-| App, after sign-in | `https://<owner>.github.io/<repo>/` |
-| Health check | `https://<owner>.github.io/<repo>/health.html` |
-| Patient sign-in | `https://<owner>.github.io/<repo>/launch.html` |
+| <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Sign-in](#sign-in), as a public client</small> |
+| <small>[OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [revocation](https://www.rfc-editor.org/rfc/rfc7009)</small> | <small>Who signed in, and ending it on sign out</small> |
+| <small>[Web Crypto](https://www.w3.org/TR/WebCryptoAPI/), [WebAuthn](https://www.w3.org/TR/webauthn-3/) PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code</small> |
+| <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact</small> |
+| <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>Every screen</small> |
 
-These URLs assume a project site with the default domain. A repository named `<owner>.github.io` publishes at `https://<owner>.github.io/`, with the file paths directly under that root. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+## Back end: what happens behind the screen
 
-## Patient sign-in
+This part is technical, for developers. Everything runs in the browser. It talks only to the health system, RxNav (the National Library of Medicine's medicine lookup) and, for a health link, a public demo server.
 
-`launch.html` starts a standalone launch at the [SMART Health IT R4 sandbox](https://launch.smarthealthit.org/). The scope includes `patient/Patient.read` plus the summary resources (AllergyIntolerance, Condition, MedicationRequest, Immunization, Observation). The sandbox does not implement `Patient/$summary`, so `index.html` assembles the [International Patient Summary](https://hl7.org/fhir/uv/ips/) in the browser. **Create health link** encrypts that document and hosts it on the public [SHL demo API](https://api.vaxx.link), then builds a [SMART Health Link](https://hl7.org/fhir/uv/smart-health-cards-and-links/links-specification.html) you can scan in the [viewer](https://viewer.tcpdev.org/). [HL7 SMART App Launch](https://hl7.org/fhir/smart-app-launch/app-launch.html)
+### Finding a place
+
+The places to search come from Epic's and Oracle Health's public lists of health systems, plus Medicare and each state's Medicaid. The list is kept on the phone, so the search sends nothing and what's typed never leaves the phone. For now only the SMART Health IT sandbox can connect.
+
+### Sign-in
+
+It's a SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public client, asking only to read. Brown Bag finds the sign-in page in the server's SMART configuration. It asks for v2 scopes where the server offers them and v1 where it doesn't. OpenID Connect says who signed in. A refresh token keeps the list current without signing in again. It's kept encrypted on the phone, and Sign out revokes it where the server allows.
+
+### Reads
+
+Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance). It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. A second source has to match the patient's name and birth date. Nothing is written back.
+
+### Storage and the lock
+
+The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption.
+
+### The QR code
+
+The health link is a SMART Health Link: a web address and a key. Brown Bag locks two files with that key (AES-GCM, as JWE), the IPS and its own list, and puts them on a public demo host. The host asks for the 6-digit code first and never gets the key. Staff can open the files until 11:59 PM the day after the link is made, or until it's switched off. It's for sandbox patients only.
+
+The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
+
+### The FHIR file
+
+**Save as FHIR file** makes an IPS 2.0.1 document in the browser. It's been checked with HL7's validator. Its outline:
+
+```jsonc
+{
+  "resourceType": "Bundle", "type": "document",
+  "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips"] },
+  "entry": [
+    { "resource": { "resourceType": "Composition", "title": "Patient summary from Brown Bag",
+        "type": { "coding": [{ "system": "http://loinc.org", "code": "60591-5" }] },
+        "section": [
+          { "title": "Medicines", "code": { "coding": [{ "system": "http://loinc.org", "code": "10160-0" }] } },
+          { "title": "Allergies", "code": { "coding": [{ "system": "http://loinc.org", "code": "48765-2" }] } },
+          { "title": "Problems",  "code": { "coding": [{ "system": "http://loinc.org", "code": "11450-4" }] } }
+        ] } }
+    // then the Patient, a Device named "Brown Bag", and each record the sections point to
+  ]
+}
+```
+
+## Copyright
+
+Copyright © 2026 Tyler Beattie. All rights reserved. This repository holds only this page's words and pictures, none of Brown Bag's code. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
