@@ -18,7 +18,7 @@ It's a web app built on SMART on FHIR R4, the [standards](#standards) for health
 
 So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 checks by hand on Android and iPhone test phones, using 9 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.
 
-**It sorts out lists that don't match (medication reconciliation).** Brown Bag combines the lists from every source into one. The same medicine from two sources shows once. It's matched by RxNorm code (the national code for each medicine), ingredients and form, and the card keeps what each source said. When sources disagree, the patient answers one question at a time, or picks "I'm not sure". The person checking sees what's still unsettled first, with each source's version and date. The second source in the screenshots is a made-up test clinic.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
+**It sorts out lists that don't match (medication reconciliation).** Brown Bag combines the lists from every source into one. The same medicine from two sources shows once. It's matched by RxNorm code (the national code for each medicine), ingredients and form, and the card keeps what each source said. When sources disagree, the patient answers one question at a time, or picks "I'm not sure". The person checking sees what's still unsettled first, with each source's version and date. The second source in the screenshots is a made-up test clinic.<br><br><img src="assets/readme-tour-2.gif" width="160" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -29,14 +29,14 @@ So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 check
 ## Front end: what people see
 
 **The patient**
-- They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.<br><img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the passkey, then the sandbox's records connected.">
+- They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.<br><br><img src="assets/readme-tour-1.gif" width="160" align="top" alt="Tour, part 1: unlocking with the passkey, then the sandbox's records connected."><br>&nbsp;
 - With no health record to connect yet, they can start the list by hand with their name and birth date. It works like any other list, and records connected later join it, so nothing is typed twice.
 - If records arrive with a different name or birth date from the list, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged. Each card says where it came from, with the brand name, pharmacy pickups and when it was last prescribed.
 - They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
 - Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
-- **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" alt="Tour, part 3: making a new health link and its 6-digit code.">
-- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, and says plainly what stays elsewhere.<br><img src="assets/readme-tour-4.gif" width="160" vspace="6" alt="Tour, part 4: More options, then signing out.">
+- **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
+- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, and says plainly what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, then signing out.">
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first. A list started by hand says the patient typed the name and birth date.
