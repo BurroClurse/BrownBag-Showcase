@@ -1,6 +1,6 @@
 # Brown Bag
 
-**This is a showcase page.** Brown Bag can't be used here. The app and its code are private.
+**This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.
 
 **Every pill bottle, without the bag.**
 
@@ -59,12 +59,12 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 | <small>Security and access</small> | <small>Used for</small> |
 | --- | --- |
-| <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Sign-in](#sign-in), as a public client</small> |
+| <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Sign-in](#sign-in), as a public client (the stronger PKCE method)</small> |
 | <small>[OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [revocation](https://www.rfc-editor.org/rfc/rfc7009)</small> | <small>Who signed in, and ending it on sign out</small> |
-| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code</small> |
-| <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#storage-and-the-lock) and the health link</small> |
-| <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact</small> |
-| <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>Every screen</small> |
+| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code (newest WebAuthn; passkeys can't be phished)</small> |
+| <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#storage-and-the-lock) and the health link (256-bit AES, the strongest key size)</small> |
+| <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact (newest CSP level)</small> |
+| <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>Every screen (newest WCAG version)</small> |
 
 ## Back end: what happens behind the screen
 
