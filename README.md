@@ -38,10 +38,12 @@ It's a web app built on SMART on FHIR R4, the [standards](#standards) for health
 - They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.
 - **My medicines** shows allergies first, then the medicines from every source, merged. Each card says where it came from, with the brand name, pharmacy pickups and when it was last prescribed.
 - They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
+- Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
 - **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead.
+- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, and says plainly what stays elsewhere.
 
 **The person checking medicines**
-- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. What the sources disagree on comes first.
+- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first.
 - **Save as FHIR file** saves an International Patient Summary (IPS), a standard file other health systems can open.
 
 ## Standards
@@ -79,11 +81,13 @@ It's a SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a pub
 
 ### Reads
 
-Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance). It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. A second source has to match the patient's name and birth date. Nothing is written back.
+Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance). It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. A second source has to match the patient's name and birth date. Same-class notes come from a drug class table kept on the phone, built from RxClass. Nothing is written back.
 
 ### Storage and the lock
 
 The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption.
+
+Deleting switches off health links and revokes sign-ins (OAuth 2.0 token revocation) before it erases the encrypted data.
 
 ### The QR code
 
