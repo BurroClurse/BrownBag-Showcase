@@ -1,6 +1,6 @@
 # Brown Bag
 
-**This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.
+***This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.*
 
 <video src="media/brownbag-tour.mp4" poster="assets/readme-tour.png" controls playsinline preload="metadata" width="320"></video>
 
