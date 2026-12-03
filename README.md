@@ -16,7 +16,7 @@ It reads your prescriptions, allergies and pharmacy pickups (fills) from your he
 
 It's a web app built on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART). For now it only works with made-up test patients.
 
-Brown Bag has 1,595 automated tests, and 138 checks by hand on Android and iPhone test phones with 9 made-up test patients.
+*Brown Bag has 1,595 automated tests, and 138 checks by hand on Android and iPhone test phones with 9 made-up test patients.*
 
 <p>
 <img src="assets/readme-home.png" width="160" alt="Home for a test patient: the Brown Bag logo, Show my QR code, My medicines (9), a link that says Your records don't agree on 3 things, and More options.">
