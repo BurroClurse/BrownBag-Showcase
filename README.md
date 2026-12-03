@@ -1,10 +1,6 @@
 # Brown Bag
 
-***This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.*
-
-<video src="media/brownbag-tour.mp4" poster="assets/readme-tour.png" controls playsinline preload="metadata" width="320"></video>
-
-<sub>A 1½-minute tour with a made-up test patient.</sub>
+**This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.
 
 **Every pill bottle, without the bag.**
 
@@ -45,6 +41,8 @@ Brown Bag has 1,595 automated tests, and 138 checks by hand on Android and iPhon
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first. A list started by hand says the patient typed the name and birth date.
 - **Save as FHIR file** saves an International Patient Summary (IPS), a standard file other health systems can open.
+
+[Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1½ minutes, no sound, with a made-up test patient)
 
 ## Standards
 
