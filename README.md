@@ -8,6 +8,8 @@
 
 Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it.
 
+**Simple by design.** It's made to be easy and intuitive for anyone, with nothing to learn. The technical detail below stays behind the screen.
+
 It's named after the "brown bag" review pharmacists and doctors do: you put every pill bottle, vitamin and over-the-counter medicine you take in a bag and bring it in to go through together.
 
 It reads your prescriptions, allergies and pharmacy pickups (fills) from your health records, and you can add any medicine yourself, prescription or over the counter. There are two QR codes:
@@ -24,6 +26,7 @@ So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 check
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
 - Whoever scans the QR code also needs the 6-digit code the patient tells them.
 - Brown Bag has no server of its own. The health link opens a locked copy of the list on a public demo server, which can't read it.
+- Each security standard is the newest or strongest of its kind: PKCE sign-in, passkeys that can't be phished, 256-bit AES, CSP and WCAG 2.2 ([Standards](#standards)).
 - Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.
 
 ## Front end: what people see
