@@ -8,7 +8,7 @@
 
 Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it.
 
-**One list from many.** Brown Bag merges the lists from your health records into one. This is called medication reconciliation. It shows the same medicine once and keeps what each source said. When medication lists from different sources disagree, Brown Bag asks the patient one question at a time and flags anything still unresolved for the healthcare worker reviewing the list.
+**One list from many.** Brown Bag merges the lists from your health records into one. This is called medication reconciliation. The same medicine shows once when its RxNorm code (the national code for each medicine), ingredients and form match; possible duplicates stay separate and are marked for the person checking. When medication lists from different sources disagree, Brown Bag asks the patient one question at a time and flags anything still unresolved for the healthcare worker reviewing the list.
 
 <img src="assets/readme-tour-2.gif" width="160" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
 
@@ -16,7 +16,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 **Simple by design.** Made to be easy and intuitive for anyone, with nothing to learn. The technical detail below stays behind the screen.
 
-**Share it at a visit.** Brown Bag reads your prescriptions, allergies and pharmacy pickups (fills) from your health records, and you can add any medicine yourself, prescription or over the counter. There are two QR codes:
+**Share it at a visit.** Brown Bag reads your prescriptions and allergies from your health records, and your pharmacy pickups (fills) where a record has them. You can add any medicine yourself, prescription or over the counter. There are two QR codes:
 
 - **The health link** (a SMART Health Link), which other health apps can open too. It needs signal.
 - **The backup code**, which holds the locked list itself, for when your phone has no signal.
@@ -29,7 +29,7 @@ Built as a web app on SMART on FHIR R4, the [standards](#standards) for health r
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
 - Whoever scans the QR code also needs the 6-digit code the patient tells them.
 - Brown Bag has no server of its own. The health link opens a locked copy of the list on a public demo server, which can't read it.
-- Each security standard is the newest or strongest of its kind: PKCE sign-in, passkeys that can't be phished, 256-bit AES, CSP and WCAG 2.2 ([Standards](#standards)).
+- It uses PKCE sign-in, passkeys that can't be phished, 256-bit AES and a Content Security Policy ([Standards](#standards)).
 - Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.
 
 ## Front end: what people see
@@ -43,11 +43,11 @@ Built as a web app on SMART on FHIR R4, the [standards](#standards) for health r
 - They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
 - Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
 - **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
-- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, and says plainly what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, then signing out.">
+- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It tries to switch off health links and end sign-ins first, offering Try again or Delete anyway if one stays on, then says what stays elsewhere, like the demo host's locked copy.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, then signing out.">
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source, and a last updated date for each source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first. A list started by hand says the patient typed the name and birth date.
-- **Save as FHIR file** saves an International Patient Summary (IPS), a standard file other health systems can open.
+- **Save as FHIR file** saves an International Patient Summary (IPS), a standard health record file.
 
 [Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1½ minutes, no sound, with a made-up test patient)
 
@@ -71,7 +71,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 | <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code (newest WebAuthn; passkeys can't be phished)</small> |
 | <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#storage-and-the-lock) and the health link (256-bit AES, the strongest key size)</small> |
 | <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact (newest CSP level)</small> |
-| <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>Every screen (newest WCAG version)</small> |
+| <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>The target; spot checks so far with axe, VoiceOver and TalkBack</small> |
 
 ## Back end: what happens behind the screen
 
@@ -79,7 +79,7 @@ This part is technical, for developers. Everything runs in the browser. It talks
 
 ### Finding a place
 
-The places to search come from Epic's and Oracle Health's public lists of health systems, plus Medicare and each state's Medicaid. The list is kept on the phone, so the search sends nothing and what's typed never leaves the phone. For now only two public test systems can connect, the SMART Health IT sandbox and Epic's sandbox, with made-up patients.
+The places to search come from Epic's and Oracle Health's public lists of health systems, plus Medicare and each state's Medicaid. The list is kept on the phone, so the search sends nothing and what's typed never leaves the phone. For now only two public test systems can connect, the SMART Health IT sandbox and Epic's sandbox, both with made-up patients. Epic's works only from the developer's test server.
 
 ### Sign-in
 
@@ -93,17 +93,17 @@ Brown Bag runs FHIR R4 searches for the patient and their prescriptions (Medicat
 
 The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption. A list started by hand is saved under a private ID that never leaves the phone, and moves to the patient's record when records join.
 
-Deleting switches off health links and revokes sign-ins (OAuth 2.0 token revocation) before it erases the encrypted data.
+Deleting tries to switch off health links and revoke sign-ins (OAuth 2.0 token revocation) before it erases the encrypted data.
 
 ### The QR code
 
 The health link is a SMART Health Link: a web address and a key. Brown Bag locks two files with that key (AES-GCM, as JWE), the IPS and its own list, and puts them on a public demo host. The host asks for the 6-digit code first and never gets the key. Staff can open the files until 11:59 PM the day after the link is made, or until it's switched off. It's for sandbox patients only. The phone keeps a short hash of what each link holds, so it can tell the patient when the list has changed since.
 
-The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
+The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. To fit, it may drop some codes, class notes and dates, and says so; the health link has everything. A very long list may not fit at all. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
 
 ### The FHIR file
 
-**Save as FHIR file** makes an IPS 2.0.1 document in the browser. It's been checked with HL7's validator. Its outline:
+**Save as FHIR file** makes an IPS 2.0.1 document in the browser. Made-up sample files passed HL7's validator with no errors. Its outline:
 
 ```jsonc
 {
