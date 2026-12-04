@@ -1,8 +1,8 @@
 # Brown Bag
 
-**This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.
+***This is a showcase page.** Brown Bag can't be used here. It shows what the app does in a recorded tour and short loops of it. The app and its code are private.*
 
-**Every pill bottle, without the bag.**
+### Every pill bottle, without the bag.
 
 <img src="assets/BrownBagLogoReadme.png" alt="Brown Bag logo" width="320">
 
