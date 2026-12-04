@@ -8,17 +8,17 @@
 
 Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it.
 
-**Simple by design.** It's made to be easy and intuitive for anyone, with nothing to learn. The technical detail below stays behind the screen.
+**Simple by design.** Made to be easy and intuitive for anyone, with nothing to learn. The technical detail below stays behind the screen.
 
-It's named after the "brown bag" review pharmacists and doctors do: you put every pill bottle, vitamin and over-the-counter medicine you take in a bag and bring it in to go through together.
+The name comes from the "brown bag" review pharmacists and doctors do: you put every pill bottle, vitamin and over-the-counter medicine you take in a bag and bring it in to go through together.
 
-It reads your prescriptions, allergies and pharmacy pickups (fills) from your health records, and you can add any medicine yourself, prescription or over the counter. There are two QR codes:
+Brown Bag reads your prescriptions, allergies and pharmacy pickups (fills) from your health records, and you can add any medicine yourself, prescription or over the counter. There are two QR codes:
 - **The health link** (a SMART Health Link), which other health apps can open too. It needs signal.
 - **The backup code**, which holds the locked list itself, for when your phone has no signal.
 
-It's a web app built on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART). For now it only works with made-up test patients.
+Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now.
 
-So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 checks by hand on Android and iPhone test phones, using 9 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.
+*So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 checks by hand on Android and iPhone test phones, using 9 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **One list from many.** Brown Bag merges every source's list into one (medication reconciliation), showing the same medicine once, matched by RxNorm code (the national code for each medicine), ingredients and form. When sources disagree, the patient answers one question at a time, and the person checking sees what's unsettled first. The second source shown is a made-up test clinic.<br><br><img src="assets/readme-tour-2.gif" width="160" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
 
