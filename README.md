@@ -20,7 +20,7 @@ It's a web app built on SMART on FHIR R4, the [standards](#standards) for health
 
 So far, Brown Bag has <!-- showcase-stats -->1,606 automated tests and 141 checks by hand on Android and iPhone test phones, using 9 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.
 
-**It sorts out lists that don't match (medication reconciliation).** Brown Bag combines the lists from every source into one. The same medicine from two sources shows once. It's matched by RxNorm code (the national code for each medicine), ingredients and form, and the card keeps what each source said. When sources disagree, the patient answers one question at a time, or picks "I'm not sure". The person checking sees what's still unsettled first, with each source's version and date. The second source in the screenshots is a made-up test clinic.<br><br><img src="assets/readme-tour-2.gif" width="160" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
+**One list from many.** Brown Bag merges every source's list into one (medication reconciliation), showing the same medicine once, matched by RxNorm code (the national code for each medicine), ingredients and form. When sources disagree, the patient answers one question at a time, and the person checking sees what's unsettled first. The second source shown is a made-up test clinic.<br><br><img src="assets/readme-tour-2.gif" width="160" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy.">
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
