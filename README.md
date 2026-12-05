@@ -23,7 +23,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now. Brown Bag can connect to the SMART Health IT sandbox and Epic's sandbox. The loop above shows a made-up test clinic as the second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->1,872 automated tests and 182 checks by hand on Android and iPhone test phones, using 12 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->1,916 automated tests and 182 checks by hand on Android and iPhone test phones, using 12 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -40,13 +40,13 @@ Built as a web app on SMART on FHIR R4, the [standards](#standards) for health r
 - If records arrive with a different name or birth date from the list, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged. Each medicine shows where it came from, its brand name, its pharmacy pickups where the record has them, and when it was last prescribed.
 - Health records lists each source with the date it was last updated. A source that can't keep the patient signed in, like Epic's sandbox, offers Sign in to update.
-- They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. The saved list opens with no signal.
+- They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. One picked from Brown Bag's list and the same medicine from their records are one card, and a newer record that says another dose or that it stopped asks which is right. The saved list opens with no signal.
 - Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
 - **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
 - **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It tries to switch off health links and end sign-ins first, offering Try again or Delete anyway if one stays on, then says what stays elsewhere, like the demo host's locked copy.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, then signing out.">
 
 **The person checking medicines**
-- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source, and a last updated date for each source. Medicines in the same class are marked, by FDA class where there is one. What the sources disagree on comes first. A list started by hand says the patient typed the name and birth date.
+- They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source, and a last updated date for each source. Medicines in the same class are marked, by FDA class where there is one. The patient's choices come first, each with what every source's record said, then what the sources disagree on. A list started by hand says the patient typed the name and birth date.
 - **Save as FHIR file** saves an International Patient Summary (IPS), a standard health record file.
 
 [Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1½ minutes, no sound, with a made-up test patient)
