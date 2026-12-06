@@ -30,7 +30,8 @@ Built as a web app on SMART on FHIR R4, the [standards](#standards) for health r
 - Whoever scans the QR code also needs the 6-digit code the patient tells them.
 - Brown Bag has no server of its own. The health link opens a locked copy of the list on a public demo server, which can't read it.
 - It uses PKCE sign-in, passkeys that can't be phished, 256-bit AES and a Content Security Policy ([Standards](#standards)).
-- Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.
+
+*Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
 ## Front end: what people see
 
