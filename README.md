@@ -1,6 +1,6 @@
 # Brown Bag
 
-***This is a showcase page.** Brown Bag can't be used here. The app and its code are private.*
+***This is a showcase page.** Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets of it.*
 
 ### Every pill bottle, without the bag.
 
@@ -23,7 +23,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now. Brown Bag can connect to the SMART Health IT sandbox and Epic's sandbox. The loop above shows a made-up test clinic as the second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->1,960 automated tests and 193 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->1,966 automated tests and 193 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -86,13 +86,81 @@ The places to search come from Epic's and Oracle Health's public lists of health
 
 It's a SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public client, asking only to read. Brown Bag finds the sign-in page in the server's SMART configuration. It asks for v2 scopes where the server offers them and v1 where it doesn't. OpenID Connect says who signed in. Where a server gives a refresh token, it keeps the list current without signing in again. It's kept encrypted on the phone, and Sign out revokes it where the server allows. Epic's sandbox gives apps like this none, so an update from it means signing in again.
 
+The sign-in page loads the SMART on FHIR client library, then starts the standalone launch with PKCE:
+
+```html
+<script src="vendor/fhir-client-3.0.1.js" integrity="sha384-KCMFUEhPpmBodyBFJ/fdPsY5TQrayEi08dDvK6gTHSvz4BVSRtn8fpbMBFg2nmCJ"></script>
+```
+
+```js
+return FHIR.oauth2.authorize({
+  clientId: clientId,
+  scope: scope,
+  redirectUri: "index.html",
+  iss: server,
+  pkceMode: "required",
+  noRedirect: true
+});
+```
+
+The scopes it asks for, read-only, v2 or v1 as the server says:
+
+```js
+function scopes(entry, v2) {
+  var start = "launch/patient openid fhirUser" + (entry.staysSignedIn ? " offline_access" : "");
+  return start + Object.keys(entry.kinds).map(function (kind) {
+    return " patient/" + kind + (v2 ? "." + entry.kinds[kind] : ".read");
+  }).join("");
+}
+```
+
+Back on the app's page, the library finishes the sign-in and hands over the client:
+
+```js
+client = await FHIR.oauth2.ready();
+```
+
 ### Reads
 
 Brown Bag runs FHIR R4 searches for the patient and their prescriptions (MedicationRequest), the medicines they report (MedicationStatement), pharmacy claims (ExplanationOfBenefit) and allergies (AllergyIntolerance), for each kind the source has. It reads every page of each. RxNav adds ingredients, package codes and brand names. Each source's records are kept as they came and compared fresh on every update. Records join the list only when their patient has the same name and birth date, or the patient says they're theirs. Until then they're held in memory, never saved. Same-class notes come from a drug class table kept on the phone, built from RxClass. Nothing is written back.
 
+Each kind of medicine record is one FHIR search for the patient, with the Medications it points to:
+
+```js
+var asked = kind + "?patient=" + encodeURIComponent(patientId);
+var options = { pageLimit: 0, flat: false };
+try {
+  results[kind] = await request(asked + "&_include=" + kind + ":medication", options);
+} catch (error) {
+  if (statusOf(error) !== 400) throw error;
+  results[kind] = await request(asked, options);
+}
+```
+
 ### Storage and the lock
 
 The list, the patient's own entries and the refresh token are encrypted on the phone with AES-GCM. The key comes from the PIN through PBKDF2, or from a passkey (Face ID or a fingerprint) through the WebAuthn PRF extension and HKDF. Brown Bag keeps settings that hold no health records without encryption. A list started by hand is saved under a private ID that never leaves the phone, and moves to the patient's record when records join.
+
+The key from the PIN, and the lock on the saved list:
+
+```js
+export async function deriveKeyFromPin(pin, salt) {
+  var material = await subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
+  return subtle.deriveKey(
+    { name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: PBKDF2_ITERATIONS },
+    material,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+```
+
+```js
+var iv = globalThis.crypto.getRandomValues(new Uint8Array(IV_BYTES));
+var plain = new TextEncoder().encode(JSON.stringify(value));
+var sealed = new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv: iv }, key, plain));
+```
 
 Deleting tries to switch off health links and revoke sign-ins (OAuth 2.0 token revocation) before it erases the encrypted data.
 
@@ -100,13 +168,47 @@ Deleting tries to switch off health links and revoke sign-ins (OAuth 2.0 token r
 
 The health link is a SMART Health Link: a web address and a key. Brown Bag locks two files with that key (AES-GCM, as JWE), the IPS and its own list, and puts them on a public demo host. The host asks for the 6-digit code first and never gets the key. Staff can open the files until 11:59 PM the day after the link is made, or until it's switched off. It's for sandbox patients only. The phone keeps a short hash of what each link holds, so it can tell the patient when the list has changed since.
 
+Each file is locked as a JWE with a new 256-bit key, then uploaded with the host's management token:
+
+```js
+var header = JSON.stringify({ alg: "dir", enc: "A256GCM", cty: contentType || FHIR_TYPE });
+var protectedPart = toBase64Url(asciiBytes(header));
+var iv = globalThis.crypto.getRandomValues(new Uint8Array(IV_BYTES));
+var sealed = new Uint8Array(await subtle.encrypt(
+  { name: "AES-GCM", iv: iv, additionalData: asciiBytes(protectedPart), tagLength: TAG_BYTES * 8 },
+  await aesKey(key, "encrypt"),
+  new TextEncoder().encode(text)
+));
+```
+
+```js
+var sent = await ask(fetchFn, HOST + "/api/shl/" + encodeURIComponent(record.id) + "/file", {
+  method: "POST",
+  headers: { authorization: "Bearer " + record.token, "content-type": type },
+  body: jwe,
+  signal: signal
+});
+```
+
+The QR code holds the link: the file list's address, the key, the end time and the P flag (it needs the 6-digit code), after shlink:/ in Base64URL:
+
+```js
+export function payloadFor(link) {
+  return { url: link.url, key: link.key, exp: link.exp, flag: "P", label: LABEL, v: 1 };
+}
+
+export function linkText(baseUrl, payload) {
+  return baseUrl + "share.html#" + PREFIX + toBase64Url(asciiBytes(JSON.stringify(payload)));
+}
+```
+
 The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. To fit, it may drop some codes, class notes and dates, and says so; the health link has everything. A very long list may not fit at all. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
 
 ### The FHIR file
 
-**Save as FHIR file** makes an IPS 2.0.1 document in the browser. Made-up sample files passed HL7's validator with no errors. Its outline:
+**Save as FHIR file** makes an IPS 2.0.1 document in the browser. Made-up sample files passed HL7's validator with no errors. Its outline shows the Composition, which comes first. After it come the Patient, a Device named "Brown Bag", and each record the sections point to.
 
-```jsonc
+```json
 {
   "resourceType": "Bundle", "type": "document",
   "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Bundle-uv-ips"] },
@@ -118,11 +220,10 @@ The backup code holds a trimmed FHIR Bundle of the patient, their medicines and 
           { "title": "Allergies", "code": { "coding": [{ "system": "http://loinc.org", "code": "48765-2" }] } },
           { "title": "Problems",  "code": { "coding": [{ "system": "http://loinc.org", "code": "11450-4" }] } }
         ] } }
-    // then the Patient, a Device named "Brown Bag", and each record the sections point to
   ]
 }
 ```
 
 ## Copyright
 
-Copyright © 2026 Tyler Beattie. All rights reserved. This repository holds only this page's words and pictures, none of Brown Bag's code. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+Copyright © 2026 Tyler Beattie. All rights reserved. This repository holds only this page's words and pictures, and the short snippets of Brown Bag's code on this page. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
