@@ -4,44 +4,32 @@
 
 ### Every pill bottle, without the bag.
 
-Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a nurse, pharmacist or doctor scans a QR code to see it.
+*By Tyler Beattie*
 
-**Highlights**
-- **One list from many.** The same medicine shows once, and each one says where it came from.
-- **You settle what the records disagree on.** Brown Bag asks one question at a time and marks anything left open for the person checking.
-- **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them.
-- **Works with no signal.** A backup code carries the list itself.
-- **Locked on your phone.** A passkey (Face ID or a fingerprint) or a PIN opens it, and Brown Bag has no server of its own.
-
-[Watch the 1½-minute tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [Practice SMART on FHIR in my interactive lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/)
+Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a nurse, pharmacist or doctor scans a QR code to see it. The name comes from the "brown bag" review pharmacists and doctors do: you bring every pill bottle, vitamin and over-the-counter medicine you take in a bag to go through together.
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the passkey, then the sandbox's records connected.">
 
-*This is a showcase page, so Brown Bag can't be used here. It works only with made-up test patients for now, and the app and its code are private. The Back end shows a few short snippets.*
+[Watch the full tour, 1½ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4)
 
-**Made by** Tyler Beattie, for the HL7 Break the Code course.
-
-**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [About the project](#about-the-project) · [Questions and comments](#questions-and-comments)
-
-The name comes from the "brown bag" review pharmacists and doctors do: you put every pill bottle, vitamin and over-the-counter medicine you take in a bag and bring it in to go through together.
-
-**Simple by design.** Made to be easy and intuitive for anyone, with nothing to learn. The technical detail below stays behind the screen.
-
-**Share it at a visit.** Brown Bag reads your prescriptions and allergies from your health records, and your pharmacy pickups (fills) where a record has them. You can add any medicine yourself, prescription or over the counter. There are two QR codes:
-
-- **The health link**, which other health apps can open too. It needs signal.
-- **The backup code**, which holds the locked list itself, for when your phone has no signal.
-
-Brown Bag is a web app built on the [standards](#standards) health records use. It connects to two test systems for now, the SMART Health IT sandbox and Epic's sandbox. The tour also shows a made-up test clinic as a second source.
-
-*So far, Brown Bag has <!-- showcase-stats -->2,118 automated tests and 224 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+**What it does**
+- **One list from many.** Brown Bag reads your prescriptions, allergies and pharmacy pickups from your health records, and you can add any medicine yourself. The same medicine shows once, and each one says where it came from.
+- **You settle what the records disagree on.** Brown Bag asks one question at a time and marks anything left open for the person checking.
+- **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. The health link opens in other health apps too, and with no signal a backup code carries the list itself.
+- **Simple by design.** Nothing to learn. The technical detail stays behind the screen.
 
 **Is it safe?**
-- The list is locked on the phone (encrypted). It opens with a passkey or a PIN.
-- Whoever scans the QR code also needs the 6-digit code the patient tells them.
-- The health link opens a locked copy of the list on a public demo server, which can't read it.
+- The list is locked on your phone (encrypted). A passkey (Face ID or a fingerprint) or a PIN opens it.
+- Scanning the QR code isn't enough. Staff also need the 6-digit code.
+- Brown Bag has no server of its own. The health link's host only gets a locked copy it can't read.
 
-*Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
+**Where it stands**
+
+Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,118 automated tests and 224 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
+
+*This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
+
+**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [About the project](#about-the-project) · [Questions and comments](#questions-and-comments)
 
 ## Front end: what people see
 
@@ -238,7 +226,7 @@ var composition = {
 
 **What problem does it solve, and for whom?** Medicine lists that don't match are how mistakes happen at a new visit, a hospital stay or the pharmacy counter. I built Brown Bag for the patient and for whoever checks their medicines, whether that's a nurse, a pharmacist or a doctor.
 
-**How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag reads their medicines and allergies and uses RxNorm codes from RxNav to match the same medicine across sources. Where the records disagree, it asks the patient one question at a time. The list stays locked on the phone. Tapping Show my QR code makes a SMART Health Link. The phone locks an IPS and Brown Bag's own list, then uploads them to a host that can't read them. Staff scan the code and type the 6 digits.
+**How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag reads their medicines and allergies and uses RxNorm codes from RxNav to match the same medicine across sources. Where the records disagree, it asks the patient one question at a time. The list stays locked on the phone. Tapping Show my QR code makes a SMART Health Link. The phone locks three files (an IPS, Brown Bag's own list and the records as each source sent them), then uploads them to a host that can't read them. Staff scan the code and type the 6 digits.
 
 **Why these design choices?**
 - There's no Brown Bag server for me to host or to breach. Records stay on the phone, and the link's host only ever gets locked copies.
@@ -255,9 +243,9 @@ var composition = {
 
 **Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has only had spot checks. Next on the list is testing the matching on thousands of synthetic patients, then a health link host of Brown Bag's own. After that come approvals to connect to real health systems, and a phone app.
 
-**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one.
+**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
-**Compared with the course's design.** Brown Bag reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads two files, so the upload step happens twice. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
+**Compared with the course's design.** Brown Bag reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads three files, so the upload step happens three times. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
 
 ## Questions and comments
 
