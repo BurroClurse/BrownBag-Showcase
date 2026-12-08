@@ -276,7 +276,15 @@ var composition = {
 
 ## The demo, step by step
 
-*What to show and say for each of the five steps, condensed from the course demo.*
+*A 5–8 minute demo, presented from this page, top to bottom.*
+
+| Time | Scroll to | Cover |
+| --- | --- | --- |
+| 0:00–1:00 | [The top](#brown-bag) | The problem and who it's for |
+| 1:00–3:00 | [Front end](#front-end-what-people-see) and its loops | The patient's side, then the person checking |
+| 3:00–5:30 | [Back end](#back-end-what-happens-behind-the-screen): the five steps, the diagram, the parts | How it works, with the table below |
+| 5:30–7:30 | [The five questions](#the-five-questions) | Choices, challenges, limits, what's next |
+| 7:30–8:00 | | One line to close, then questions |
 
 **In one breath:** Brown Bag **retrieves** the patient's records at sign-in and keeps the list on the phone. Show my QR code **assembles** an IPS, **encrypts** it on the phone, **uploads** only the locked file to a host that can't read it, and **shares** a link and QR code that hold the file's address and the key.
 
@@ -287,6 +295,29 @@ var composition = {
 | 3. Encrypt | "Making your health link" | A new 256-bit key for every link locks each file as a JWE, with the browser's Web Crypto. The key never goes to the host. | Web Crypto, AES-GCM, JWE |
 | 4. Upload | "Making your health link" | Two locked files go to the demo host, with the 6-digit code and an end time. The host returns a management token, kept to switch the link off. | management token, passcode, end time |
 | 5. Share | The QR code, "Works until 11:59 PM tomorrow" and the 6 digits | The link is the manifest address, key, end time and P flag, in Base64URL after shlink:/. The key sits after the #, so no server sees it. | SMART Health Link, manifest, P flag, Base64URL |
+
+#### The five questions
+
+**What problem does it solve, and for whom?** Medicine lists from the doctor, hospital and pharmacy rarely match. Brown Bag merges them on the patient's phone, for the patient and for the nurse, pharmacist or doctor checking their medicines.
+
+**How does it work?** SMART on FHIR sign-in and reads, RxNorm matching, one question at a time where records disagree, then a SMART Health Link locked on the phone. The five steps are in the table above.
+
+**Why these choices?**
+- No server of its own: health records stay on the phone.
+- Read-only scopes, PKCE, a public client: least privilege, no secret to leak.
+- The key after the #, a 6-digit code and an end time: the host never sees the list, and a photo of the QR code isn't enough.
+- Two QR codes: one any SMART Health Links viewer opens, one that works with no signal.
+- The IPS and the browser's own Web Crypto: a standard file, and no extra library to trust.
+
+**What was hard?**
+- One medicine, many codes: RxNav turns them into RxNorm, and the patient settles the rest.
+- Epic's sandbox gives no refresh token, and sign-in meant unlocking twice: a sign-in pop-up fixed that.
+- Fitting a list in a QR code: the backup code trims and says so.
+- A shared sandbox where test patients vanish: the app says the records weren't found.
+
+**Limits and what's next?** Made-up test patients, two sandboxes and a demo host only; no health problems read; accessibility spot checks only. Next: matching tested on thousands of synthetic patients, Brown Bag's own link host, real health systems, a phone app.
+
+**Tools and AI?** The SMART on FHIR client library, a QR code library and NLM's RxNav. Built with an AI coding assistant, checked with the tests and hand checks above, HL7's validator and a log of every decision.
 
 **Against the course diagram:** records are read earlier; Web Crypto replaces the jose library; the upload happens twice, once per file; and with no U flag, viewers ask for the manifest.
 
