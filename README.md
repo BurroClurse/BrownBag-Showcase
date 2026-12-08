@@ -13,14 +13,16 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 [Watch the full tour, 1½ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4)
 
 **What it does**
-- **One list from many.** Brown Bag reads your prescriptions, allergies and pharmacy pickups from your health records, and you can add any medicine yourself. The same medicine shows once, and each one says where it came from.
-- **You settle what the records disagree on.** Brown Bag asks one question at a time and marks anything left open for the person checking.
+- **One list from many (medication reconciliation).** Brown Bag reads your prescriptions, allergies and pharmacy pickups from each health system you sign in to, and you can add anything else yourself. It matches the same medicine across them by its RxNorm code and ingredients, so Zoloft from one place and sertraline from another show as one card. Each card says where it came from. Nothing is overwritten, and nothing joins on a guess.
+- **You settle what the records disagree on.** When one place lists a different dose, or says you stopped, Brown Bag asks you one plain question: how much do you take, how often, or do you still take it. "I'm not sure" is always an answer. Anything left open is marked for the person checking, with both sides and who said each.
+- **It points out what to ask about.** Two medicines with the same ingredient (Tylenol and Tylenol with Codeine), or two of the same kind (two statins), each get a note to ask your pharmacist. Brown Bag points them out and leaves the call to them.
 - **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. The health link opens in other health apps too, and with no signal a backup code carries the list itself.
 - **Simple by design.** Nothing to learn. The technical detail stays behind the screen.
 
 **Is it safe?**
 - The list is locked on your phone (encrypted). A passkey (Face ID or a fingerprint) or a PIN opens it.
 - Scanning the QR code isn't enough. Staff also need the 6-digit code.
+- Records only join your list when the name and birth date match, or you say they're yours.
 - Brown Bag has no server of its own. The health link's host only gets a locked copy it can't read.
 
 **Where it stands**
