@@ -6,4 +6,4 @@ defaults:
   - scope:
       path: ""
     values:
-      image: /assets/showcase-icon.png
+      image: /assets/showcase-social.png
