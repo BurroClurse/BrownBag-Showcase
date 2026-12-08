@@ -2,6 +2,8 @@
 
 ***This is a showcase page.** Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets of it.*
 
+**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [How the health link is made](#how-the-health-link-is-made)
+
 ### Every pill bottle, without the bag.
 
 <img src="assets/BrownBagLogoReadme.png" alt="Brown Bag logo" width="320">
@@ -23,7 +25,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now. Brown Bag can connect to the SMART Health IT sandbox and Epic's sandbox. The loop above shows a made-up test clinic as the second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->1,966 automated tests and 193 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->1,967 automated tests and 193 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -77,6 +79,20 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 ## Back end: what happens behind the screen
 
 This part is technical, for developers. Everything runs in the browser. It talks only to the health system, RxNav (the National Library of Medicine's medicine lookup) and, for a health link, a public demo server.
+
+It follows the five steps of a SMART on FHIR app that shares records with a SMART Health Link:
+
+1. **Retrieve.** The patient signs in with SMART on FHIR, and Brown Bag reads their FHIR records. See [Sign-in](#sign-in) and [Reads](#reads).
+2. **Assemble.** It builds an International Patient Summary from the list. See [The FHIR file](#the-fhir-file).
+3. **Encrypt.** It locks the files on the phone with a new key. See [Storage and the lock](#storage-and-the-lock) and [The QR code](#the-qr-code).
+4. **Upload.** It sends only the locked files to the health link host, which can't read them. See [The QR code](#the-qr-code).
+5. **Share.** The QR code holds the link and the key; staff scan it and type the 6-digit code. See [The QR code](#the-qr-code).
+
+#### How the health link is made
+
+<a href="assets/showcase-health-link-make.png"><img src="assets/showcase-health-link-make.png" width="100%" alt="Sequence diagram: the patient's phone signs in, reads FHIR records, checks codes with RxNav and saves the list locked; then it assembles the IPS, encrypts two files with Web Crypto, uploads them to the health link host and shows the QR code and 6-digit code."></a>
+
+*The patient's side in 21 steps. Tap the picture to see it full size.*
 
 ### Finding a place
 
@@ -202,6 +218,21 @@ export function linkText(baseUrl, payload) {
 }
 ```
 
+On the staff side, the page sends the 6-digit code to the host, gets the list of locked files, and unlocks each one in the browser with the key from the link:
+
+```js
+var response = await ask(fetchFn, payload.url, {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ recipient: RECIPIENT, passcode: passcode }),
+  signal: signal
+});
+```
+
+<a href="assets/showcase-health-link-staff.png"><img src="assets/showcase-health-link-staff.png" width="100%" alt="Sequence diagram: staff scan the QR code, type the 6 digits, the staff page asks the host for the manifest, fetches the two locked files and decrypts them in the browser, then draws the medicine list."></a>
+
+*The staff side in 12 steps. Tap the picture to see it full size.*
+
 The backup code holds a trimmed FHIR Bundle of the patient, their medicines and their allergies. To fit, it may drop some codes, class notes and dates, and says so; the health link has everything. A very long list may not fit at all. It's compressed and encrypted with a key made from the 6-digit code, then carried after the # in a link, the part a browser never sends to a server. So it works with no signal.
 
 ### The FHIR file
@@ -222,6 +253,25 @@ The backup code holds a trimmed FHIR Bundle of the patient, their medicines and 
         ] } }
   ]
 }
+```
+
+The Composition, built on the phone:
+
+```js
+var composition = {
+  resourceType: "Composition",
+  status: "preliminary",
+  type: loinc("60591-5", "Patient summary Document"),
+  subject: patient,
+  date: bundle.timestamp,
+  author: [patient, device],
+  title: "Patient summary from Brown Bag",
+  section: [
+    section("Medicines", loinc("10160-0", "History of Medication use Narrative"), medicineWords(groups), medicines, caution),
+    section("Allergies", loinc("48765-2", "Allergies and adverse reactions Document"), allergyWords(groups), allergies, allergyCaution),
+    section("Problems", loinc("11450-4", "Problem list - Reported"), [["p", "Brown Bag doesn't read health problems."]], [], [])
+  ]
+};
 ```
 
 ## Copyright
