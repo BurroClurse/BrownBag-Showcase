@@ -22,7 +22,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 **Is it safe?**
 - The list is locked on your phone (encrypted). A passkey (Face ID or a fingerprint) or a PIN opens it.
 - Scanning the QR code isn't enough. Staff also need the 6-digit code.
-- Records only join your list when the name and birth date match, or you say they're yours.
+- Records only come from a health system you sign in to with your own login. If the name or birth date on them doesn't match yours, Brown Bag asks before adding them.
 - Brown Bag has no server of its own. The health link's host only gets a locked copy it can't read.
 
 **Where it stands**
