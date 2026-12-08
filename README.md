@@ -262,28 +262,28 @@ var composition = {
 
 ## About the project
 
-**What problem does it solve, and for whom?** Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. That's how mistakes happen at a new visit, a hospital stay or the pharmacy counter. Brown Bag is for the patient, and for the nurse, pharmacist or doctor checking their medicines: it merges the lists into one on the patient's phone, and staff see it by scanning a QR code.
+**What problem does it solve, and for whom?** Your doctor, your hospital and your pharmacy each keep their own list of your medicines. Those lists rarely match, and that's how mistakes happen at a new visit, a hospital stay or the pharmacy counter. I built Brown Bag for the patient and for whoever checks their medicines, whether that's a nurse, a pharmacist or a doctor. It merges the lists into one on the patient's phone. Staff scan a QR code to see it.
 
-**How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag reads their medicines and allergies, matches the same medicine across sources with RxNorm codes from RxNav, and asks the patient one question at a time where the records disagree. The list is locked on the phone. Show my QR code makes a SMART Health Link: an IPS and Brown Bag's own list, locked on the phone and uploaded to a host that can't read them. Staff scan it and type the 6 digits.
+**How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag reads their medicines and allergies and uses RxNorm codes from RxNav to match the same medicine across sources. Where the records disagree, it asks the patient one question at a time. The list stays locked on the phone. Tapping Show my QR code makes a SMART Health Link. The phone locks an IPS and Brown Bag's own list, then uploads them to a host that can't read them. Staff scan the code and type the 6 digits.
 
 **Why these design choices?**
-- No server of its own. Health records stay on the phone, so there's nothing to breach and nothing to host.
-- Read-only scopes, PKCE and a public client: least privilege, and no secret to leak from a web app.
-- The key after the # in the link, plus a 6-digit code and an end time: the host never sees the list, and a photo of the QR code isn't enough.
-- Two QR codes: the health link for any SMART Health Links viewer, and a backup code for when there's no signal.
-- The IPS, so other systems can read the file; the browser's own Web Crypto, so there's no extra library to trust.
+- There's no Brown Bag server for me to host or to breach. Records stay on the phone, and the link's host only ever gets locked copies.
+- It asks only to read, and it signs in with PKCE as a public client. That's least privilege, and a web app can't leak a secret it doesn't have.
+- The key sits after the # in the link, so the host never sees the list. The 6-digit code and the end time mean a photo of the QR code isn't enough.
+- There are two QR codes. The health link opens in any SMART Health Links viewer, and the backup code works with no signal.
+- I used the IPS so other systems can read the file. Encryption uses the browser's own Web Crypto, so there's no extra library to trust.
 
 **What was challenging?**
-- One medicine, many names and codes. Prescriptions use RxNorm, pharmacy claims use NDC. RxNav turns both into RxNorm codes and ingredients, and when sources still disagree, the patient answers.
-- Epic's sandbox gives no refresh token, and signing in meant unlocking the app twice. A sign-in pop-up keeps the app unlocked behind it.
-- Fitting a list into a QR code. The backup code trims codes and dates to fit, and says so; the health link carries everything.
-- A shared sandbox that changes. Test patients disappear, so the app says the place didn't find the records instead of failing.
+- One medicine has many names and codes. Prescriptions use RxNorm and pharmacy claims use NDC. RxNav turns both into RxNorm codes and ingredients. When sources still disagree, the patient decides.
+- Epic's sandbox gives no refresh token, and signing in meant unlocking the app twice. I moved sign-in to a pop-up, so the app stays unlocked behind it.
+- A whole list is hard to fit in a QR code. The backup code trims codes and dates to fit, and it says so. The health link carries everything.
+- The shared sandbox keeps changing, and test patients disappear. Now the app says the place didn't find the records instead of failing.
 
-**Limits, and what's next?** It works only with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has spot checks only. Next: testing the matching on thousands of synthetic patients, a health link host of Brown Bag's own, approvals to connect to real health systems, and a phone app.
+**Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has only had spot checks. Next on the list is testing the matching on thousands of synthetic patients, then a health link host of Brown Bag's own. After that come approvals to connect to real health systems, and a phone app.
 
-**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. It was built with an AI coding assistant, Claude Code, and checked with the automated tests and hand checks above, HL7's validator for the IPS file, a standards review and a log of every decision, each one approved by the developer.
+**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one.
 
-**Compared with the course's design:** records are read at sign-in, not when the link is made; encryption uses the browser's Web Crypto instead of the jose library; two files are uploaded, so the upload happens twice; and the link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
+**Compared with the course's design.** Brown Bag reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads two files, so the upload step happens twice. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
 
 ## Copyright
 
