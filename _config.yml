@@ -2,3 +2,8 @@ title: "Brown Bag showcase"
 description: "What Brown Bag does, in pictures and words. The app and its code are private."
 github:
   license: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/showcase-icon.png
