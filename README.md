@@ -2,7 +2,7 @@
 
 ***This is a showcase page.** Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets of it.*
 
-**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [How the health link is made](#how-the-health-link-is-made)
+**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [How the health link is made](#how-the-health-link-is-made) · [The demo, step by step](#the-demo-step-by-step)
 
 ### Every pill bottle, without the bag.
 
@@ -273,6 +273,52 @@ var composition = {
   ]
 };
 ```
+
+## The demo, step by step
+
+*What to show and say for each of the five steps, condensed from the course demo.*
+
+**In one breath:** Brown Bag **retrieves** the patient's records at sign-in and keeps the list on the phone. Show my QR code **assembles** an IPS, **encrypts** it on the phone, **uploads** only the locked file to a host that can't read it, and **shares** a link and QR code that hold the file's address and the key.
+
+| Step | Show | Say | Key words |
+| --- | --- | --- | --- |
+| 1. Retrieve | Add a health record ▸ SMART sandbox, then My medicines | A SMART standalone launch: the discovery document, sign-in with PKCE and read-only scopes, then FHIR reads with the token. Records are read at sign-in, not when the link is made. | standalone launch, PKCE (S256), public client, scopes, access token, patient context, refresh token |
+| 2. Assemble | Show my QR code ▸ See what's inside | The IPS is a document Bundle: Composition first, LOINC sections, RxNorm codes. A second file holds Brown Bag's own list. | resource, Bundle, IPS, Composition, LOINC, RxNorm, US Core |
+| 3. Encrypt | "Making your health link" | A new 256-bit key for every link locks each file as a JWE, with the browser's Web Crypto. The key never goes to the host. | Web Crypto, AES-GCM, JWE |
+| 4. Upload | "Making your health link" | Two locked files go to the demo host, with the 6-digit code and an end time. The host returns a management token, kept to switch the link off. | management token, passcode, end time |
+| 5. Share | The QR code, "Works until 11:59 PM tomorrow" and the 6 digits | The link is the manifest address, key, end time and P flag, in Base64URL after shlink:/. The key sits after the #, so no server sees it. | SMART Health Link, manifest, P flag, Base64URL |
+
+**Against the course diagram:** records are read earlier; Web Crypto replaces the jose library; the upload happens twice, once per file; and with no U flag, viewers ask for the manifest.
+
+**If they ask**
+- **What does the host see?** Locked files, the 6-digit code and the end time. Never the key.
+- **Why 6 digits?** A photo of the QR code isn't enough. Five wrong tries switch the link off.
+- **When does it stop?** At 11:59 PM tomorrow, or sooner with Stop sharing, a new link, Sign out or Delete my data.
+- **No signal?** The backup code: a trimmed copy of the list, locked with the same 6 digits.
+- **Other apps?** It follows the SMART Health Links spec, so other viewers open it too.
+- **The list changed?** The host can't swap files, so Brown Bag says the link shows the older list until a new one is made.
+- **Real patients?** Not yet: test patients and a demo host only. Real patients need Brown Bag's own link host, identity checks and outside reviews.
+
+<details>
+<summary><b>Key words in plain terms</b></summary>
+
+- **Discovery document:** the settings a SMART server publishes; the app reads it first, to find where to sign in.
+- **Standalone launch:** the app starts on its own, outside the health system's records, and the patient signs in.
+- **PKCE (S256):** the app sends only a hash of a secret at sign-in, then proves it has the secret to get the token. A stolen sign-in code is useless.
+- **Scope:** a permission asked for at sign-in. Brown Bag's are read and search only.
+- **Access token:** the pass sent with each request. **Patient context:** the patient ID that comes with it.
+- **Refresh token:** gets a new access token without signing in again.
+- **Resource and Bundle:** a resource is one kind of record, like MedicationRequest; a Bundle groups them.
+- **US Core and USCDI:** USCDI lists the data health systems must share; US Core says how it looks in FHIR.
+- **Code system:** a standard list of codes, like RxNorm for medicines and LOINC for sections.
+- **IPS:** a short summary for any new care setting; medicines, allergies and problems are required.
+- **JWE:** a standard wrapper for encrypted data, here AES-GCM with a 256-bit key.
+- **Base64URL:** data written with only letters, digits, hyphens and underscores, safe in a web address.
+- **Manifest:** what the staff's browser asks for, with the 6 digits, to get the locked files.
+
+Most of these come from the [SMART on FHIR Interactive Lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/).
+
+</details>
 
 ## Copyright
 
