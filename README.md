@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,126 automated tests and 248 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
+Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,127 automated tests and 250 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
 
 *This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
