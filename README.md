@@ -2,7 +2,7 @@
 
 ***This is a showcase page.** Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets of it.*
 
-**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [How the health link is made](#how-the-health-link-is-made) · [The demo, step by step](#the-demo-step-by-step)
+**On this page:** [Front end](#front-end-what-people-see) · [Standards](#standards) · [Back end](#back-end-what-happens-behind-the-screen) · [The demo, step by step](#the-demo-step-by-step)
 
 ### Every pill bottle, without the bag.
 
@@ -85,12 +85,6 @@ For developers. Everything runs in the browser, talking only to the health syste
 3. **Encrypt:** locked on the phone with a new key ([Storage and the lock](#storage-and-the-lock), [The QR code](#the-qr-code)).
 4. **Upload:** only the locked files go to a host that can't read them ([The QR code](#the-qr-code)).
 5. **Share:** the QR code holds the link and key; staff add the 6-digit code ([The QR code](#the-qr-code)).
-
-#### How the health link is made
-
-<a href="assets/showcase-health-link-make.png"><img src="assets/showcase-health-link-make.png" width="100%" alt="Sequence diagram: the patient's phone signs in, reads FHIR records, checks codes with RxNav and saves the list locked; then it assembles the IPS, encrypts two files with Web Crypto, uploads them to the health link host and shows the QR code and 6-digit code."></a>
-
-*The patient's side. Tap to enlarge.*
 
 ### Finding a place
 
