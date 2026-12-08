@@ -6,7 +6,7 @@
 
 *By Tyler Beattie*
 
-Your doctor, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a nurse, pharmacist or doctor scans a QR code to see it. The name comes from the "brown bag" review pharmacists and doctors do: you bring every pill bottle, vitamin and over-the-counter medicine you take in a bag to go through together.
+Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it. The name comes from the "brown bag" review pharmacists and doctors do: you bring every pill bottle, vitamin and over-the-counter medicine you take in a bag to go through together.
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the passkey, then the sandbox's records connected.">
 
