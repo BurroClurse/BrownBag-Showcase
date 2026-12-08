@@ -34,7 +34,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Brown Bag is a web app built on the [standards](#standards) health records use. It connects to two test systems for now, the SMART Health IT sandbox and Epic's sandbox. The tour also shows a made-up test clinic as a second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->2,114 automated tests and 224 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->2,118 automated tests and 224 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey or a PIN.
