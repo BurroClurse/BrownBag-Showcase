@@ -25,7 +25,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now. Brown Bag can connect to the SMART Health IT sandbox and Epic's sandbox. The loop above shows a made-up test clinic as the second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->2,046 automated tests and 207 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->2,100 automated tests and 207 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -138,7 +138,7 @@ var sealed = new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv: iv }, ke
 
 ### The QR code
 
-A SMART Health Link: an address and a key. Two files, the IPS and Brown Bag's own list, are locked as JWE and put on a public demo host, which asks for the 6-digit code and never gets the key. It works until 11:59 PM the next day or until switched off.
+A SMART Health Link: an address and a key. Three files, the IPS, Brown Bag's own list and the records as each source sent them, are locked as JWE and put on a public demo host, which asks for the 6-digit code and never gets the key. It works until 11:59 PM the next day or until switched off.
 
 Lock each file, then upload it:
 
@@ -189,7 +189,7 @@ The backup code carries a trimmed FHIR Bundle itself, compressed and locked with
 
 ### The FHIR file
 
-**Save as FHIR file** makes an IPS 2.0.1 document; sample files pass HL7's validator. The Composition comes first, then the Patient, a "Brown Bag" Device and the records:
+**Save as FHIR file** makes an IPS 2.0.1 document; sample files pass HL7's validator. A Provenance resource lists what the patient changed, and in the health link's copy each record points back to the one its source sent (derivedFrom). The Composition comes first, then the Patient, a "Brown Bag" Device and the records:
 
 ```json
 {
