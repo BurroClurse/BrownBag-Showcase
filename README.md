@@ -25,7 +25,7 @@ The name comes from the "brown bag" review pharmacists and doctors do: you put e
 
 Built as a web app on SMART on FHIR R4, the [standards](#standards) for health record formats (FHIR) and app sign-in (SMART), it only works with made-up test patients for now. Brown Bag can connect to the SMART Health IT sandbox and Epic's sandbox. The loop above shows a made-up test clinic as the second source.
 
-*So far, Brown Bag has <!-- showcase-stats -->1,967 automated tests and 193 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
+*So far, Brown Bag has <!-- showcase-stats -->2,025 automated tests and 207 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing medicine reconciliation on thousands of synthetic patients, and more testing as new sources are added.*
 
 **Is it safe?**
 - The list is locked on the phone (encrypted). It opens with a passkey (Face ID, a fingerprint or the device's lock) or a PIN.
@@ -42,7 +42,7 @@ Built as a web app on SMART on FHIR R4, the [standards](#standards) for health r
 - With no health record to connect yet, they can start the list by hand with their name and birth date. It works like any other list, and records connected later join it, so nothing is typed twice.
 - If records arrive with a different name or birth date from the list, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged. Each medicine shows where it came from, its brand name, its pharmacy pickups where the record has them, and when it was last prescribed.
-- Health records lists each source with the date it was last updated. A source that can't keep the patient signed in, like Epic's sandbox, offers Sign in to update.
+- Health records lists each source with the date it was last updated. Every source updates without signing in again while the patient's permission lasts, including Epic's sandbox. When Epic or the sandbox ends it, the card goes back to Sign in to update and says so.
 - They can mark a medicine As needed or Not taking, and add one of their own, which Brown Bag checks against RxNorm. One picked from Brown Bag's list and the same medicine from their records are one card, and a newer record that says another dose or that it stopped asks which is right. The saved list opens with no signal.
 - Two medicines that share an ingredient, or are the same kind of medicine (two statins), each say so, with a note to ask a pharmacist or provider. Adding one asks the same first. It's a note, never advice.
 - **Show my QR code** opens on the health link, with a 6-digit code to say out loud. With no signal, it shows the backup code instead. If the list changes after a health link was made, Brown Bag says the link still shows the older list.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
@@ -92,41 +92,7 @@ The search list (Epic's and Oracle Health's public lists, Medicare and each stat
 
 ### Sign-in
 
-A SMART standalone patient launch: OAuth 2.0 with PKCE, a public client, read-only scopes (v2 where offered, else v1), found through the server's SMART configuration. OpenID Connect says who signed in. A refresh token, where given, is stored encrypted and revoked on Sign out; Epic's sandbox gives none, so updating from it means signing in again.
-
-The client library, then the launch:
-
-```html
-<script src="vendor/fhir-client-3.0.1.js" integrity="sha384-KCMFUEhPpmBodyBFJ/fdPsY5TQrayEi08dDvK6gTHSvz4BVSRtn8fpbMBFg2nmCJ"></script>
-```
-
-```js
-return FHIR.oauth2.authorize({
-  clientId: clientId,
-  scope: scope,
-  redirectUri: "index.html",
-  iss: server,
-  pkceMode: "required",
-  noRedirect: true
-});
-```
-
-The scopes:
-
-```js
-function scopes(entry, v2) {
-  var start = "launch/patient openid fhirUser" + (entry.staysSignedIn ? " offline_access" : "");
-  return start + Object.keys(entry.kinds).map(function (kind) {
-    return " patient/" + kind + (v2 ? "." + entry.kinds[kind] : ".read");
-  }).join("");
-}
-```
-
-Back on the app's page:
-
-```js
-client = await FHIR.oauth2.ready();
-```
+It's a SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public client, asking only to read. Brown Bag finds the sign-in page in the server's SMART configuration. It asks for v2 scopes where the server offers them and v1 where it doesn't. OpenID Connect says who signed in. Where a server gives a refresh token, it keeps the list current without signing in again. It's kept encrypted on the phone, and Sign out revokes it where the server allows. Epic's sandbox gives apps like this none, so after the first sign-in Brown Bag registers the phone with Epic (OAuth 2.0 dynamic client registration) with a private key the browser won't let out, then asks for new access tokens with a signed assertion (the JWT bearer grant, RFC 7523), with no sign-in page. Only Epic refusing ends it.
 
 ### Reads
 
