@@ -249,7 +249,7 @@ var composition = {
 
 **Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
-**Compared with the course's design.** Brown Bag reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads three files, so the upload step happens three times. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
+**Compared with the starter design.** Brown Bag began from a course starter and differs from it in a few ways. It reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads three files, so the upload step happens three times. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
 
 ## Questions and comments
 
