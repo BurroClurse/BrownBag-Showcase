@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,136 automated tests and 250 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
+Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,309 automated tests and 250 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Its matching is also tested on thousands of made-up lists from synthetic patients (in the Back end), with more testing as new sources are added.
 
 *This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
@@ -83,6 +83,8 @@ For developers. Everything runs in the browser, talking only to the health syste
 3. **Encrypt:** locked on the phone with a new key ([Storage and the lock](#storage-and-the-lock), [The QR code](#the-qr-code)).
 4. **Upload:** only the locked files go to a host that can't read them ([The QR code](#the-qr-code)).
 5. **Share:** the QR code holds the link and key; staff add the 6-digit code ([The QR code](#the-qr-code)).
+
+A separate test puts thousands of made-up medicine lists from synthetic patients through the same matching each week. It changes one thing at a time in a copy of each patient's records (a brand name, a strength, a stop, someone else's name), so it knows what the list should show, and it checks whether the QR codes and the patient summary say what the screen says.
 
 ### Finding a place
 
