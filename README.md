@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,134 automated tests and 250 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
+Brown Bag is a web app built on the [standards](#standards) health records use. It works only with made-up test patients for now, on two test systems (the SMART Health IT sandbox and Epic's sandbox) plus a made-up test clinic. So far it has <!-- showcase-stats -->2,135 automated tests and 250 checks by hand on Android and iPhone test phones, using 13 made-up test patients<!-- /showcase-stats -->. Next comes testing the matching on thousands of synthetic patients, and more testing as new sources are added.
 
 *This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
@@ -48,7 +48,7 @@ Brown Bag is a web app built on the [standards](#standards) health records use. 
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each labeled with its source, and a last updated date for each source. Medicines in the same class are marked, by FDA class where there is one. The patient's choices come first, each with what every other record says differently, then what the sources disagree on. Each fact is said once, with dates like Dec 5, 2026. A list started by hand says the patient typed the name and birth date.
-- **Save as FHIR file** saves an International Patient Summary (IPS), a standard health record file.
+- **Save patient summary** saves an International Patient Summary (IPS), a standard health record file.
 
 [Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1½ minutes, no sound, with a made-up test patient)
 
@@ -187,7 +187,7 @@ The backup code carries a trimmed FHIR Bundle itself, compressed and locked with
 
 ### The FHIR file
 
-**Save as FHIR file** makes an IPS 2.0.1 document; sample files pass HL7's validator. A Provenance resource lists what the patient changed, and in the health link's copy each record points back to the one its source sent (derivedFrom). The Composition comes first, then the Patient, a "Brown Bag" Device and the records:
+**Save patient summary** makes an IPS 2.0.1 document; sample files pass HL7's validator. A Provenance resource lists what the patient changed, and in the health link's copy each record points back to the one its source sent (derivedFrom). The Composition comes first, then the Patient, a "Brown Bag" Device and the records:
 
 ```json
 {
