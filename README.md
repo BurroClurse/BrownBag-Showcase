@@ -245,7 +245,7 @@ var composition = {
 - A whole list is hard to fit in a QR code. The backup code trims codes and dates to fit, and it says so. The health link carries everything.
 - The shared sandbox keeps changing, and test patients disappear. Now the app says the place didn't find the records instead of failing.
 
-**Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has only had spot checks. Next on the list is testing the matching on thousands of synthetic patients, then a health link host of Brown Bag's own. After that come approvals to connect to real health systems, and a phone app.
+**Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has only had spot checks. Its matching is tested on thousands of synthetic patients, and that testing goes on with every change. Next on the list is a health link host of Brown Bag's own. After that come approvals to connect to real health systems, and a phone app.
 
 **Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
