@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,341 automated tests and 271 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,140 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
+It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,423 automated tests and 271 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,358 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
 *This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
@@ -84,7 +84,7 @@ For developers. Everything runs in the browser, talking only to the health syste
 4. **Upload:** only the locked files go to a host that can't read them ([The QR code](#the-qr-code)).
 5. **Share:** the QR code holds the link and key; staff add the 6-digit code ([The QR code](#the-qr-code)).
 
-A separate test puts thousands of made-up medicine lists from synthetic patients through the same matching each week. It changes one thing at a time in a copy of each patient's records (a brand name, a strength, a stop, someone else's name), so it knows what the list should show, and it checks whether the QR codes and the patient summary say what the screen says.
+A separate test puts thousands of made-up medicine lists from synthetic patients through the same matching each week. It changes a copy of each patient's records (a brand name, a strength, a stop, someone else's name, a look-alike medicine a pharmacist would watch for, or several of these at once), so it knows what the list should show, and it checks whether the QR codes and the patient summary say what the screen says.
 
 ### Finding a place
 
