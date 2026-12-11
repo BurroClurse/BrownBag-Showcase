@@ -12,6 +12,8 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 [Watch the full tour, 1½ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4)
 
+[QR code for this page](assets/showcase-qr.png)
+
 **What it does**
 - **One list from many (medication reconciliation).** Brown Bag reads your prescriptions, allergies and pharmacy pickups from each health system you sign in to, and you can add anything else yourself. It matches the same medicine across them by its RxNorm code and ingredients, so Zoloft from one place and sertraline from another show as one card. Each card says where it came from. Nothing is overwritten, and nothing joins on a guess.
 - **You settle what the records disagree on.** When one place lists a different dose, or says you stopped, Brown Bag asks you one plain question: how much do you take, how often, or do you still take it. "I'm not sure" is always an answer. Anything left open is marked for the person checking, with both sides and who said each.
