@@ -251,7 +251,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 **Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, and accessibility has only had spot checks. Its matching is tested on thousands of synthetic patients, and that testing goes on with every change. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks, and approval to connect to real health systems. For more on what's planned, ask me under [Questions and comments](#questions-and-comments).
 
-**What did I learn?** Getting the records was the easy half. The hard part was knowing when two records mean the same medicine.
+**What did I learn?** I learned that one medicine can go by a lot of names and codes. Matching it across two health systems was the hardest part of building Brown Bag.
 
 **Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
@@ -271,8 +271,8 @@ The [course starter](https://github.com/samoanGuy7/Smart-App) signed in to the S
 
 | <small>What I changed</small> | <small>Why</small> | <small>What it does now</small> |
 | --- | --- | --- |
-| <small>Reads medicines, allergies and pharmacy claims, not only the Patient</small> | <small>A name and birth date don't help anyone check a medicine list</small> | <small>My medicines shows each medicine with where it came from</small> |
-| <small>Connects a second health system, Epic's sandbox</small> | <small>Most people get care in more than one place</small> | <small>The same medicine from both shows as one card, matched by RxNorm</small> |
+| <small>Reads medicines, allergies and pharmacy claims, not only the Patient</small> | <small>To add prescriptions, medicines the patient reported, allergies and pharmacy fills to the name and birth date</small> | <small>My medicines shows each medicine with where it came from</small> |
+| <small>Connects a second health system, Epic's sandbox</small> | <small>More test patients with different records to test against, and most people get care in more than one place</small> | <small>The same medicine from both shows as one card, matched by RxNorm</small> |
 | <small>Asks the patient when the records disagree</small> | <small>The app can't know which dose is right, and the patient usually can</small> | <small>Staff see the answer and what each record said</small> |
 | <small>Locks the list on the phone</small> | <small>It's health information on a device that can be lost</small> | <small>A passkey or PIN opens it</small> |
 | <small>Shares it with a QR code and a 6-digit code</small> | <small>So nobody has to copy the list onto a clipboard again</small> | <small>Staff open it in a browser and can save the summary file</small> |
