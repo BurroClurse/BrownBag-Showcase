@@ -6,7 +6,8 @@
 
 *By Tyler Beattie*
 
-**[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**: a copy of the app runs on a server and streams to your browser, with a made-up test patient. Nothing to install. Brown Bag's code is private, so only a picture of the screen reaches your browser, never the code. On daily, 8 AM to 11 PM Central. Each visit lasts 15 minutes and is wiped.
+**[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**\
+*Streams from a server with a made-up patient, and the code stays private. Daily, 8 AM to 11 PM Central, 15 minutes a visit.*
 
 Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it. The name comes from the "brown bag" review pharmacists and doctors do: you bring every pill bottle, vitamin and over-the-counter medicine you take in a bag to go through together.
 
