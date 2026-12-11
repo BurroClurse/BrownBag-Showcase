@@ -1,9 +1,10 @@
-title: "Brown Bag showcase"
-description: "What Brown Bag does, in pictures and words. The app and its code are private."
+title: "Brown Bag"
+description: ""
 github:
   license: false
 defaults:
   - scope:
       path: ""
     values:
+      description: "What Brown Bag does, in pictures and words. The app and its code are private."
       image: /assets/showcase-social.png
