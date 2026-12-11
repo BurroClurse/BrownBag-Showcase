@@ -33,7 +33,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,449 automated tests and 271 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,358 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
+It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,463 automated tests and 280 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,358 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
 *This is a showcase page, so Brown Bag can't be used here. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
@@ -42,7 +42,7 @@ It works only with made-up test patients, on Epic's and SMART Health IT's test s
 ## Front end: what people see
 
 **The patient**
-- They set a lock, a passkey or a PIN. Then they add a health record by searching for a hospital, clinic or insurer.
+- They set a lock, a passkey or a PIN. Then they connect a health record with one tap. The places that can't connect yet, found by searching for a hospital, clinic or insurer, are folded away under one line.
 - With no health record to connect yet, they can start the list by hand with their name and birth date. It works like any other list, and records connected later join it, so nothing is typed twice.
 - If records arrive with a different name or birth date from the list, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged. This is called medication reconciliation. The same medicine shows once when its RxNorm code (the national code for each medicine), ingredients and form match; possible duplicates stay separate and are marked for the person checking. Each medicine shows where it came from, its brand name, its pharmacy pickups where the record has them, and when it was last prescribed.
