@@ -11,7 +11,7 @@
 
 Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it. The name comes from the "brown bag" review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
 
-<img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the passkey, then the sandbox's records connected.">
+<img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the PIN, then the connected places in Health records.">
 
 [Watch a silent tour of the app, 1½ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
@@ -40,10 +40,10 @@ It works only with made-up test patients, on Epic's and SMART Health IT's test s
 - If records arrive with a different name or birth date, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged (medication reconciliation). The same medicine shows once when its RxNorm code (the national code for each medicine), ingredients and form match; possible duplicates stay separate and are marked. Each card shows where it came from, its brand name, its pharmacy pickups and when it was last prescribed.
 - **Health records** lists each source with when it last updated. Each one updates without signing in again while the patient's permission lasts, Epic's sandbox included.
-- They can mark a medicine As needed or Not taking, or add their own, which Brown Bag checks against RxNorm. If a newer record says another dose or that it stopped, Brown Bag asks which is right. The saved list opens with no signal.<br><br><img src="assets/readme-tour-2.gif" width="160" align="top" alt="Tour, part 2: answering a question where the records disagree, then adding an allergy."><br>&nbsp;
+- They can mark a medicine As needed or Not taking, or add their own, which Brown Bag checks against RxNorm. If a newer record says another dose or that it stopped, Brown Bag asks which is right. The saved list opens with no signal.<br><br><img src="assets/readme-tour-2.gif" width="160" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
 - Two medicines that share an ingredient, or are the same kind, each say so, with a note to ask a pharmacist or provider. It's a note, never advice.
 - **Show my QR code** opens the health link with a 6-digit code to say out loud, or the backup code with no signal. If the list changed since the link was made, it says so.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
-- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, then says what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, then signing out.">
+- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, then says what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each with its source and when that source last updated. Medicines in the same class are marked. The patient's answers come first, with what each other record says, then what's still open.
