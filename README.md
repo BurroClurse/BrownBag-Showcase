@@ -27,7 +27,11 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,775 automated tests and 353 checks on iPhone and Android test phones. To test its matching, a program paired each of 1,672 made-up patients' records with a second clinic's changed copy, connecting either one first: 30,247 combined lists. Another 89,529 started with the patient's own changes before new records arrived<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
+It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
+
+**Tested:** <!-- showcase-stats -->2,775 automated tests · 353 checks on test phones · 119,776 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
+
+The matching test copies each patient's records into a second clinic and changes them the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
 *This is a showcase page. To try Brown Bag, use the demo link at the top. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
