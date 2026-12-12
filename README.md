@@ -229,7 +229,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 **What problem does it solve, and for whom?** Medicine lists that don't match are how mistakes happen at a new visit, a hospital stay or the pharmacy counter. I built Brown Bag for the patient and for whoever checks their medicines, whether that's a nurse, a pharmacist or a doctor.
 
-**How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag matches their medicines by RxNorm, asks about anything the records disagree on, and keeps the list locked on the phone. Show my QR code makes a SMART Health Link: three locked files on a host that can't read them, opened with the 6 digits. The [Back end](#back-end-what-happens-behind-the-screen) has the steps.
+**How does it work?** The patient signs in to each place that has their health records. Brown Bag puts their medicines and allergies into one list, locked on the phone, and asks about anything the places disagree on. The patient can add what the records miss. A nurse or pharmacist scans the patient's QR code to see the list.
 
 **Why these design choices?**
 - No Brown Bag server means no central store of patients' lists to breach. The app's code and the phone still need protecting, and the link's host only ever gets locked copies.
