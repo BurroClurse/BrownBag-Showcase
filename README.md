@@ -18,7 +18,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 **Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART settings and each requirement.
 
 **What it does**
-- **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, and pharmacy pickups where a source shares them (the SMART sandbox does; Epic's doesn't), and matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and records join only by set rules: a near match gets a note, never a join.
+- **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, and pharmacy pickups where a source shares them, and matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and records join only by set rules: a near match gets a note, never a join.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time: how much, how often, or do you still take it. "I'm not sure" is always an answer, and anything left open is marked for the person checking.
 - **It points out what to ask about.** Two medicines with the same ingredient (Tylenol and Tylenol with Codeine), or two of the same kind (two statins), each get a note to ask your pharmacist.
 - **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. With no signal, a backup code carries the list itself.
@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,486 automated tests and 340 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,399 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
+It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,486 automated tests and 340 checks on iPhone and Android test phones. To test its matching, each of 1,672 test patients' records was paired with a second clinic's version of them: 13,399 combined lists in all<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
 *This is a showcase page. To try Brown Bag, use the demo link at the top. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
