@@ -335,7 +335,7 @@ Missing data never counts as an answer. Allergies that didn't load say so, and "
 ### Requirement 5: Responsible development
 
 - **Synthetic data:** only made-up test patients on the two sandboxes, plus synthetic patients for the matching test.
-- **Secrets:** there's no client secret. Access and refresh tokens are kept encrypted on the phone and only go to the server that gave them. Test logins and keys stay out of the repository, this page and the video. The app's repository is private.
+- **Secrets:** there's no client secret. Access and refresh tokens are kept encrypted on the phone and only go to the server that gave them. Test logins and keys stay out of the repository and this page. The only login in the video is Epic's public test login, with the password hidden as dots. The app's repository is private.
 - **Limitations:** it only works with test patients and two sandboxes. The public demo host keeps the locked files. It doesn't read health problems, and accessibility has only had spot checks. See [About the project](#about-the-project).
 
 ### Requirement 6: Kill the Clipboard
