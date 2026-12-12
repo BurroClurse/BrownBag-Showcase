@@ -246,11 +246,11 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 **Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. The backup code works with no signal, so nothing limits guesses at its 6 digits: a computer could try them all on a photo of it. It doesn't read health problems, accessibility has only had spot checks, and the matching tests go on with every change. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks, and approval to connect to real health systems. For more on what's planned, ask me under [Questions and comments](#questions-and-comments).
 
-**What did I learn?** I learned that one medicine can go by a lot of names and codes. Matching it across two health systems was the hardest part of building Brown Bag.
+**What did I learn?** I learned FHIR's concepts by building with them. I also learned that even when medicine records arrive as coded FHIR data, reconciling them can produce discrepancies and errors that pharmacists themselves disagree on. Matching one medicine across multiple health systems was the hardest part of building Brown Bag.
 
 **Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
-**Compared with the course's health link design.** The course also gave us a design for making the health link, and Brown Bag's differs from it in a few ways. It reads records at sign-in, not when the link is made. It encrypts with the browser's Web Crypto instead of the jose library. It uploads three files, so the upload step happens three times. The link has no U flag, so viewers ask for the manifest. Every link also has a 6-digit code and ends at 11:59 PM the next day.
+**Compared with the course starter.** The course's starter was a single index.html page that signed in to the SMART sandbox and showed one patient's details. It got me started, but Brown Bag has little in common with it now beyond the core of any SMART on FHIR app: the launch, the patient's approval, scopes and FHIR reads. [Course requirements](#course-requirements) lists what I changed.
 
 ## Course requirements
 
