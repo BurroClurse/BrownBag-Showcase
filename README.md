@@ -13,7 +13,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the PIN, then the connected places in Health records.">
 
-[Watch a silent tour of the app, 1½ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
+[Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
 **Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART settings and each requirement.
 
@@ -49,7 +49,7 @@ It works only with made-up test patients, on Epic's and SMART Health IT's test s
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each with its source and when that source last updated. Medicines in the same class are marked. The patient's answers come first, with what each other record says, then what's still open.
 - **Save patient summary** saves an International Patient Summary (IPS), a standard health record file.
 
-[Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1½ minutes, no sound, with a made-up test patient)
+[Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1¾ minutes, no sound, with a made-up test patient)
 
 ## Back end: what happens behind the screen
 
