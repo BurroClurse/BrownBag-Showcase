@@ -29,7 +29,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested:** <!-- showcase-stats -->2,775 automated tests · 353 checks on test phones · 119,776 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
+**Tested so far:** <!-- showcase-stats -->2,775 automated tests · 353 checks on test phones · 119,776 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
 
 The matching test copies each patient's records into a second clinic and changes them the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
