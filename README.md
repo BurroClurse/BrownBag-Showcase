@@ -18,7 +18,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 **Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART settings and each requirement.
 
 **What it does**
-- **One list from many.** It reads your prescriptions, allergies and pharmacy pickups from each health system you sign in to and matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and nothing joins on a guess.
+- **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, and pharmacy pickups where a source shares them (the SMART sandbox does; Epic's doesn't), and matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and records join only by set rules: a near match gets a note, never a join.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time: how much, how often, or do you still take it. "I'm not sure" is always an answer, and anything left open is marked for the person checking.
 - **It points out what to ask about.** Two medicines with the same ingredient (Tylenol and Tylenol with Codeine), or two of the same kind (two statins), each get a note to ask your pharmacist.
 - **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. With no signal, a backup code carries the list itself.
@@ -27,7 +27,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Where it stands**
 
-It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,476 automated tests and 340 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,358 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
+It works only with made-up test patients, on Epic's and SMART Health IT's test systems. It has passed <!-- showcase-stats -->2,481 automated tests and 340 checks on iPhone and Android test phones. Its matching was tested by combining the records of 1,672 test patients from two places, 13,358 times<!-- /showcase-stats -->. Most copies were changed the way real records often differ: a brand name instead of the generic, different strengths, conflicting schedules, stopped prescriptions, missing medicines, missing codes, or conflicting names.
 
 *This is a showcase page. To try Brown Bag, use the demo link at the top. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
@@ -205,7 +205,7 @@ var composition = {
 
 ## Standards
 
-The health and security standards Brown Bag uses, for reviewers and developers. Brown Bag uses current HL7 releases, including the International Patient Summary and SMART Health Links, made for sharing records across borders and by QR code.
+The health and security standards Brown Bag uses, for reviewers and developers. Brown Bag uses published HL7 standards, at the versions listed, including the International Patient Summary and SMART Health Links, made for sharing records across borders and by QR code.
 
 | <small>Health data</small> | <small>Used for</small> |
 | --- | --- |
@@ -220,7 +220,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 | --- | --- |
 | <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Sign-in](#sign-in), as a public client (the stronger PKCE method)</small> |
 | <small>[OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [revocation](https://www.rfc-editor.org/rfc/rfc7009)</small> | <small>Who signed in, and ending it on sign out</small> |
-| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code (newest WebAuthn; passkeys can't be phished)</small> |
+| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code (newest WebAuthn; passkeys resist phishing)</small> |
 | <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#storage-and-the-lock) and the health link (256-bit AES, the strongest key size)</small> |
 | <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact (newest CSP level)</small> |
 | <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>The target; spot checks so far with axe, VoiceOver and TalkBack</small> |
@@ -232,11 +232,11 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 **How does it work?** The patient signs in to each health record with SMART on FHIR. Brown Bag matches their medicines by RxNorm, asks about anything the records disagree on, and keeps the list locked on the phone. Show my QR code makes a SMART Health Link: three locked files on a host that can't read them, opened with the 6 digits. The [Back end](#back-end-what-happens-behind-the-screen) has the steps.
 
 **Why these design choices?**
-- No Brown Bag server means nothing for me to host or to breach. The link's host only ever gets locked copies.
+- No Brown Bag server means no central store of patients' lists to breach. The app's code and the phone still need protecting, and the link's host only ever gets locked copies.
 - Read only, with PKCE as a public client: least privilege, and a web app can't leak a secret it doesn't have.
-- The key sits after the # in the link, so the host never sees the list. The 6-digit code and the end time mean a photo of the QR code isn't enough.
-- Two QR codes: the health link opens in any SMART Health Links viewer, and the backup code works with no signal.
-- The IPS, so other systems can read the file, and the browser's own Web Crypto, so there's no extra library to trust.
+- The key sits after the # in the link, so the host never sees the list. For the health link, the 6-digit code and the end time mean a photo of the QR code isn't enough.
+- Two QR codes: the health link follows the SMART Health Links standard and also opens in the course's viewer, the only other one tried so far, and the backup code works with no signal.
+- The IPS, so other systems can read the file, and the browser's own Web Crypto, so there's no encryption library to trust.
 
 **What was challenging?**
 - One medicine has many names and codes: prescriptions use RxNorm and pharmacy claims use NDC. RxNav turns both into RxNorm codes and ingredients, and when sources still disagree, the patient decides.
@@ -244,7 +244,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 - A whole list is hard to fit in a QR code. The backup code trims codes and dates to fit and says so; the health link carries everything.
 - The shared sandbox keeps changing and test patients disappear, so the app now says the place didn't find the records instead of failing.
 
-**Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. It doesn't read health problems, accessibility has only had spot checks, and the matching tests go on with every change. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks, and approval to connect to real health systems. For more on what's planned, ask me under [Questions and comments](#questions-and-comments).
+**Limits, and what's next?** It only works with made-up test patients, two sandboxes and a public demo host that never deletes files. The backup code works with no signal, so nothing limits guesses at its 6 digits: a computer could try them all on a photo of it. It doesn't read health problems, accessibility has only had spot checks, and the matching tests go on with every change. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks, and approval to connect to real health systems. For more on what's planned, ask me under [Questions and comments](#questions-and-comments).
 
 **What did I learn?** I learned that one medicine can go by a lot of names and codes. Matching it across two health systems was the hardest part of building Brown Bag.
 
@@ -274,7 +274,7 @@ The [course starter](https://github.com/samoanGuy7/Smart-App) signed in to the S
 
 ### Requirement 2: FHIR data retrieval and use
 
-Brown Bag connects to the SMART Health IT sandbox and Epic's sandbox, both FHIR R4 servers with made-up patients. It reads the Patient first, then searches for that patient's MedicationRequests and MedicationStatements (with the Medication each points to), AllergyIntolerances, and ExplanationOfBenefits, the pharmacy claims.
+Brown Bag connects to the SMART Health IT sandbox and Epic's sandbox, both FHIR R4 servers with made-up patients. It reads the Patient first, then searches both for that patient's MedicationRequests (with the Medication each points to) and AllergyIntolerances. From the SMART sandbox it also searches MedicationStatements and ExplanationOfBenefits, the pharmacy claims; Brown Bag's Epic registration doesn't include them, so Epic's sandbox gives no pharmacy fills.
 
 Prescriptions and statements become medicine cards, matched across systems by RxNorm code and ingredients. Allergies show first. A claim's fill goes on its medicine's card, found by the claim's package code. See [Reads](#reads).
 
@@ -282,7 +282,7 @@ Prescriptions and statements become medicine cards, matched across systems by Rx
 
 - **Launch type:** a standalone patient launch. The app starts on its own, and the server's address comes in the link that opens the sign-in page.
 - **FHIR server base URL (iss):** the sandbox's FHIR address. Brown Bag reads the server's SMART configuration first, to find where to sign in and where to get a token.
-- **Client ID:** each sandbox has Brown Bag's own registered Client ID. It's public and only names the app. Brown Bag is a public client, so it has no client secret. The access token is the pass for one patient's records, and it only comes at the end of sign-in.
+- **Client ID:** Epic's sandbox has Brown Bag's own registered Client ID. The SMART sandbox accepts any Client ID without registering, so Brown Bag uses its example one, my_web_app. A Client ID is public and only names the app. Brown Bag is a public client, so it has no client secret. The access token is the pass for one patient's records, and it only comes at the end of sign-in.
 - **Scopes:** who signed in, the patient picked at sign-in, and a long-lasting pass where the source gives one. The rest are read and search on each kind of record Brown Bag uses. A server can grant fewer, and the token response says which.
 - **Redirect URI:** Brown Bag's own page, where the browser comes back after sign-in. It has to match the registered address exactly, so a sign-in code can't be sent anywhere else.
 - **Starting and completing authorization:** the SMART on FHIR client library's authorize call runs in launch.html. It builds the sign-in address from the server's SMART configuration, and Brown Bag sends the browser there, with PKCE required. On the way back, its ready call runs in index.html. It trades the authorization code and the PKCE secret for the access token and gives back a FHIR client that knows the server, the token and the patient's ID. Every FHIR request after that goes through that client, for that patient only.
@@ -336,9 +336,9 @@ Missing data never counts as an answer. Allergies that didn't load say so, and "
 
 ### Requirement 6: Kill the Clipboard
 
-Instead of filling in a medicine list on a clipboard at every visit, the patient shows a QR code: their name, birth date, allergies and medicines, where each came from and their answers, as an International Patient Summary inside a SMART Health Link. It's locked on the phone and opens with a 6-digit code. Staff see the list in their browser and can save the summary file into their own system instead of typing it.
+Instead of filling in a medicine list on a clipboard at every visit, the patient shows a QR code: their name, birth date, allergies and medicines, where each came from and their answers, as an International Patient Summary inside a SMART Health Link. It's locked on the phone and opens with a 6-digit code. Staff see the list in their browser and can save the summary as a standard IPS file instead of typing it. Whether their own system can bring that file in depends on the system; that hasn't been tried yet.
 
-Working now are the health link, the backup code for when there's no signal, and opening it in other SMART Health Links viewers. Planned is Brown Bag's own health link host, which would delete the files when the link ends. See [The QR code](#the-qr-code).
+Working now are the health link, the backup code for when there's no signal, and opening it in the course's SMART Health Links viewer. Planned is Brown Bag's own health link host, which would delete the files when the link ends. See [The QR code](#the-qr-code).
 
 ## Questions and comments
 
