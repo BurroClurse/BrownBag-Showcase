@@ -29,7 +29,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->2,931 automated tests · 387 checks on test phones · 120,621 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
+**Tested so far:** <!-- showcase-stats -->2,938 automated tests · 390 checks on test phones · 120,621 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
