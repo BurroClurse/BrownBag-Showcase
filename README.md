@@ -29,7 +29,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->3,006 automated tests · 396 checks on test phones · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
+**Tested so far:** <!-- showcase-stats -->3,007 automated tests · 396 checks on test phones · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats -->
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
@@ -260,7 +260,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, which asks each app's page to answer six requirements. My demonstration video shows each one working, with the code; this is the short version.
 
-**How to launch it.** The app and its code are private, so reviewers see it in the recorded demonstration, as the course agreed. In the video it runs on my own test server: I open Brown Bag's sign-in page with the SMART Health IT sandbox's FHIR address, sign in as a made-up test patient and approve. A good launch lands on My medicines with that patient's medicines and allergies. Then I connect Epic's sandbox the same way, from Health records.
+**How to launch it.** The app and its code are private, so reviewers see it in the recorded demonstration, as the course agreed. In the video it runs on my own test server. On Connect your health records, I tap Connect on the SMART Health IT sandbox, pick a made-up test patient and approve. A good launch closes the sign-in window and shows the sandbox under Connected. Then I connect Epic's sandbox the same way, with Epic's public test login, and My medicines shows the medicines and allergies from both.
 
 ### Requirement 1: Working app and clear purpose
 
