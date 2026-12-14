@@ -31,7 +31,7 @@ It works only with made-up test patients, on Epic's and SMART Health IT's test s
 
 **Tested so far:** <!-- showcase-stats -->3,156 automated tests · 396 checks on test phones · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator
 
-Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
+_Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name._
 
 *This is a showcase page. To try Brown Bag, use the demo link at the top. The app and its code are private; the Back end shows a few short snippets. Brown Bag is not a medical device and doesn't give medical advice. Go over the list with a doctor or pharmacist.*
 
