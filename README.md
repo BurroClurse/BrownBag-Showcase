@@ -19,7 +19,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. It matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and a near match gets a note, never a join.
-- **You settle what the records disagree on.** Brown Bag asks one plain question at a time: how much, how often, or do you still take it. "I'm not sure" is always an answer, and anything left open is marked for the person checking.
+- **You settle what the records disagree on.** Brown Bag asks one plain question at a time: how much, how often, how you take it, or do you still take it. "I'm not sure" is always an answer, and anything left open is marked for the person checking.
 - **It points out what to ask about.** Two medicines with the same ingredient (Tylenol and Tylenol with Codeine), or two of the same kind (two statins), each get a note to ask your pharmacist.
 - **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. With no signal, a backup code carries the list itself.
 
@@ -29,7 +29,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->3,086 automated tests · 396 checks on test phones · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator
+**Tested so far:** <!-- showcase-stats -->3,120 automated tests · 396 checks on test phones · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
