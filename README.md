@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,158 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,165 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
@@ -252,7 +252,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 **What did I learn?** I learned FHIR's concepts by building with them. I also learned that even when medicine records arrive as coded FHIR data, reconciling them can produce discrepancies and errors that pharmacists themselves disagree on. Matching one medicine across multiple health systems was the hardest part of building Brown Bag.
 
-**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests and hand checks above, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
+**Tools and AI.** Brown Bag uses the SMART on FHIR client library, a QR code library and NLM's RxNav. I built it with an AI coding assistant, Claude Code. I checked its work with the automated tests above, hand checks, HL7's validator for the IPS file and a standards review. Every decision is in a log, and I approved each one. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
 **Compared with the course starter.** The course's starter was a single index.html page that signed in to the SMART sandbox and showed one patient's details. It got me started, but Brown Bag has little in common with it now beyond the core of any SMART on FHIR app: the launch, the patient's approval, scopes and FHIR reads. [Course requirements](#course-requirements) lists what I changed.
 
