@@ -2,6 +2,8 @@ title: "Brown Bag"
 description: ""
 github:
   license: false
+exclude:
+  - CLAUDE.md
 defaults:
   - scope:
       path: ""
