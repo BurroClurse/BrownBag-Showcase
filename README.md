@@ -9,13 +9,13 @@
 **[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**\
 *Streams from a server with a made-up patient, and the code stays private. Daily, 8 AM to 11 PM Central, 15 minutes a visit.*
 
-Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. Brown Bag puts them on your phone as one list, and a healthcare worker scans a QR code to see it. The name comes from the "brown bag" review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
+Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and the lists rarely match. **Bringing them together into one list, where the magic happens.** Brown Bag matches the same medicine across the lists, asks you when they disagree, and puts the one list on your phone. A healthcare worker scans a QR code to see it. The name comes from the "brown bag" review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the PIN, then the connected places in Health records.">
 
 [Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
-**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART settings and each requirement.
+_**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART settings and each requirement._
 
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. It matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and a near match gets a note, never a join.
