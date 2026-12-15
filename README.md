@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,240 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,241 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
