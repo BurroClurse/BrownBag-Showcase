@@ -23,13 +23,13 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 - **It points out what to ask about.** Two medicines with the same ingredient (Tylenol and Tylenol with Codeine), or two of the same kind (two statins), each get a note to ask your pharmacist.
 - **Share it with a QR code.** Staff scan it and type a 6-digit code you tell them. With no signal, a backup code carries the list itself.
 
-**Is it safe?** The list is encrypted on your phone and opens with a passkey (Face ID or a fingerprint) or a PIN. Scanning the QR code isn't enough; staff also need the 6-digit code. Records only come from a health system you sign in to yourself, and if their name or birth date doesn't match yours, Brown Bag asks first. Brown Bag has no server of its own, and the health link's host only gets a locked copy it can't read.
+**Is it safe?** The list is encrypted on your phone and opens with a passkey (Face ID or a fingerprint) or a password of 15 or more characters. Scanning the QR code isn't enough; staff also need the 6-digit code. Records only come from a health system you sign in to yourself, and if their name or birth date doesn't match yours, Brown Bag asks first. Brown Bag has no server of its own, and the health link's host only gets a locked copy it can't read.
 
 **Where it stands**
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,245 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,282 automated tests · 120,589 merged lists from 1,672 made-up patients<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name.
 
@@ -40,14 +40,14 @@ Each merged list pairs a patient's records with a second clinic's changed copy: 
 ## Front end: what people see
 
 **The patient**
-- They set a lock, a passkey or a PIN, then connect a health record with one tap. Places that can't connect yet are folded under one line. With nothing to connect yet, they can start the list by hand with their name and birth date, and records connected later join it.
+- They set a lock, a passkey or a password, then connect a health record with one tap. Places that can't connect yet are folded under one line. With nothing to connect yet, they can start the list by hand with their name and birth date, and records connected later join it.
 - If records arrive with a different name or birth date, Brown Bag shows both and asks whether they're the patient's. Nothing from them is kept until the patient answers.
 - **My medicines** shows allergies first, then the medicines from every source, merged (medication reconciliation). The same medicine shows once when its RxNorm code (the national code for each medicine), ingredients and form match; possible duplicates stay separate and are marked. Each card shows where it came from, its brand name, its pharmacy pickups and when it was last prescribed.
 - **Health records** lists each source with when it last updated. Each one updates without signing in again while the patient's permission lasts, Epic's sandbox included.
 - They can mark a medicine As needed or Not taking, or add their own, which Brown Bag checks against RxNorm. If a record says another dose than theirs, or that it stopped, Brown Bag asks which is right. The saved list opens with no signal.<br><br><img src="assets/readme-tour-2.gif" width="160" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
 - Two medicines that share an ingredient, or are the same kind, each say so, with a note to ask a pharmacist or provider. It's a note, never advice.
 - **Show my QR code** opens the health link with a 6-digit code to say out loud, or the backup code with no signal. If the list changed since the link was made, it says so.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
-- **Delete my data** erases one person's list, or everything on the phone, after the PIN or passkey. It switches off health links and ends sign-ins first, then says what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
+- **Delete my data** erases one person's list, or everything on the phone, after the password or passkey. It switches off health links and ends sign-ins first, then says what stays elsewhere.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each with its source and when that source last updated. Medicines in the same class are marked. The patient's answers come first, with what each other record says, then what's still open.
@@ -94,21 +94,19 @@ try {
 
 ### Storage and the lock
 
-Everything health-related is encrypted on the phone with AES-GCM. The key comes from the PIN (PBKDF2) or a passkey (WebAuthn PRF, then HKDF). Delete my data switches off health links and revokes sign-ins before erasing.
+Everything health-related is encrypted on the phone with AES-GCM. A password lock's list has one random key, kept encrypted (wrapped) under a key made from the password (PBKDF2); a passkey lock makes the key from the passkey (WebAuthn PRF, then HKDF). Delete my data switches off health links and revokes sign-ins before erasing.
 
-The PIN's key, then the lock:
+The password's key, then the wrap that keeps the list's key under it:
 
 ```js
-export async function deriveKeyFromPin(pin, salt) {
-  var material = await subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveKey"]);
-  return subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: PBKDF2_ITERATIONS },
-    material,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["encrypt", "decrypt"]
-  );
+export function keyFromPassword(password, salt) {
+  return deriveKeyFromPin(String(password).normalize("NFKC"), salt);
 }
+```
+
+```js
+var salt = randomBytes(16);
+var wrapped = await encryptJSON(await keyFromPassword(password, salt), toBase64Url(bytes));
 ```
 
 ```js
@@ -273,7 +271,7 @@ The [course starter](https://github.com/samoanGuy7/Smart-App) signed in to the S
 | <small>Reads medicines, allergies and pharmacy claims, not only the Patient</small> | <small>To add prescriptions, medicines the patient reported, allergies and pharmacy fills to the name and birth date</small> | <small>My medicines shows each medicine with where it came from</small> |
 | <small>Connects a second health system, Epic's sandbox</small> | <small>More test patients with different records to test against, and most people get care in more than one place</small> | <small>The same medicine from both shows as one card, matched by RxNorm</small> |
 | <small>Asks the patient when the records disagree</small> | <small>The app can't know which dose is right, and the patient usually can</small> | <small>Staff see the answer and what each record said</small> |
-| <small>Locks the list on the phone</small> | <small>It's health information on a device that can be lost</small> | <small>A passkey or PIN opens it</small> |
+| <small>Locks the list on the phone</small> | <small>It's health information on a device that can be lost</small> | <small>A passkey or a password opens it</small> |
 | <small>Shares it with a QR code and a 6-digit code</small> | <small>So nobody has to copy the list onto a clipboard again</small> | <small>Staff open it in a browser and can save the summary file</small> |
 
 ### Requirement 2: FHIR data retrieval and use
