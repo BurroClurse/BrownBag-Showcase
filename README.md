@@ -11,7 +11,7 @@
 
 Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag matches the same medicine across sources, asks you when something doesn’t line up, and puts one clear list on your phone. A healthcare worker scans a QR code to see it. The name comes from the “brown bag” review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
 
-<img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the PIN, then the connected places in Health records.">
+<img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the password, then the connected places in Health records.">
 
 [Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
