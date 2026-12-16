@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,332 automated tests · 130,615 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,335 automated tests · 130,615 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name. The test also checks that the QR codes and the patient summary say what the screen says. These tests can change as Brown Bag does, and the numbers update by themselves.
 
@@ -80,7 +80,7 @@ A SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public c
 
 FHIR R4 searches, every page, for the Patient, MedicationRequest, MedicationStatement, ExplanationOfBenefit (pharmacy claims) and AllergyIntolerance. RxNav adds ingredients, package codes and brand names; same-class notes come from an RxClass table on the phone. Records join the list only if the name and birth date match or the patient says they're theirs. Nothing is written back.
 
-One search per kind, with the Medications it points to:
+One search per kind, with the Medications it points to (med-list.js):
 
 ```js
 var asked = kind + "?patient=" + encodeURIComponent(patientId);
@@ -97,7 +97,7 @@ try {
 
 Everything health-related is encrypted on the phone with AES-GCM. A password lock's list has one random key, kept encrypted (wrapped) under a key made from the password (PBKDF2); a passkey lock makes the key from the passkey (WebAuthn PRF, then HKDF). Delete my data switches off health links and revokes sign-ins before erasing.
 
-The password's key, then the wrap that keeps the list's key under it:
+The password's key (vault.js):
 
 ```js
 export function keyFromPassword(password, salt) {
@@ -105,10 +105,14 @@ export function keyFromPassword(password, salt) {
 }
 ```
 
+The wrap that keeps the list's key under it (lock.js):
+
 ```js
 var salt = randomBytes(16);
 var wrapped = await encryptJSON(await keyFromPassword(password, salt), toBase64Url(bytes));
 ```
+
+Locking the list itself (vault.js):
 
 ```js
 var iv = globalThis.crypto.getRandomValues(new Uint8Array(IV_BYTES));
@@ -118,9 +122,9 @@ var sealed = new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv: iv }, ke
 
 ### The QR code
 
-A SMART Health Link: an address and a key. Three files, the IPS, Brown Bag's own list and the records as each source sent them, are locked as JWE and put on a public demo host, which asks for the 6-digit code and never gets the key. It works until 11:59 PM the next day or until switched off.
+A SMART Health Link: an address and a key. Three files, the IPS, Brown Bag's own list and the records as each source sent them, are locked as JWE. For now the locked files go to the course's demo host, api.vaxx.link, which asks for the 6-digit code and only ever gets locked copies. It will be replaced. It works until 11:59 PM the next day or until switched off.
 
-Each file is locked on the phone before it goes anywhere:
+Each file is locked on the phone before it goes anywhere (shl.js):
 
 ```js
 var header = JSON.stringify({ alg: "dir", enc: "A256GCM", cty: contentType || FHIR_TYPE });
@@ -133,7 +137,7 @@ var sealed = new Uint8Array(await subtle.encrypt(
 ));
 ```
 
-The link in the QR code (P flag: needs the code):
+The link in the QR code, with the P flag that asks for the code (shl.js):
 
 ```js
 export function payloadFor(link) {
@@ -169,7 +173,7 @@ The backup code carries a trimmed FHIR Bundle itself, compressed and locked with
 }
 ```
 
-Built on the phone:
+Built on the phone (ips.js):
 
 ```js
 var composition = {
@@ -276,7 +280,17 @@ The [course starter](https://github.com/samoanGuy7/Smart-App) signed in to the S
 
 ### Requirement 2: FHIR data retrieval and use
 
-Brown Bag connects to the SMART Health IT sandbox and Epic's sandbox, both FHIR R4 servers with made-up patients. It reads the Patient first, then searches both for that patient's MedicationRequests (with the Medication each points to) and AllergyIntolerances. From the SMART sandbox it also searches MedicationStatements and ExplanationOfBenefits, the pharmacy claims; Brown Bag's Epic registration doesn't include them, so Epic's sandbox gives no pharmacy fills.
+Brown Bag connects to the SMART Health IT sandbox and Epic's sandbox, both FHIR R4 servers with made-up patients. All of these are reads. Brown Bag never writes anything back.
+
+| <small>Record</small> | <small>What Brown Bag asks the server for</small> | <small>Sandbox</small> | <small>Used for</small> |
+| --- | --- | --- | --- |
+| <small>Patient</small> | <small>Patient/{id}</small> | <small>Both</small> | <small>The name and birth date, checked against the list's</small> |
+| <small>MedicationRequest</small> | <small>MedicationRequest?patient={id}&_include=MedicationRequest:medication</small> | <small>Both</small> | <small>Prescriptions, with the Medication each one points to</small> |
+| <small>MedicationStatement</small> | <small>MedicationStatement?patient={id}&_include=MedicationStatement:medication</small> | <small>SMART</small> | <small>Medicines the patient said they take</small> |
+| <small>ExplanationOfBenefit</small> | <small>ExplanationOfBenefit?patient={id}</small> | <small>SMART</small> | <small>Pharmacy claims, shown as fills on each card</small> |
+| <small>AllergyIntolerance</small> | <small>AllergyIntolerance?patient={id}</small> | <small>Both</small> | <small>The Allergies box, shown first</small> |
+
+Each search follows every page of results to the end. If a server won't send the Medications along with the search, Brown Bag searches again without them. Brown Bag's Epic registration doesn't include statements or claims, so Epic's sandbox gives no pharmacy fills.
 
 **How the records connect.** Every record points back to its Patient, and a prescription points to the Medication it's for, which is why Brown Bag asks for the Medications in the same search. Prescriptions and statements become medicine cards, matched across places by RxNorm code and ingredients. A pharmacy claim usually has an RxNorm code too. When it only has the package code (NDC), Brown Bag asks RxNav which RxNorm code that package had on the day it was filled. The fill then goes on the card with the same code, or else the same ingredient, form and salt. Allergies show first. See [Reads](#reads).
 
@@ -303,7 +317,7 @@ The settings, as the app sends them:
 
 On a server without the newer scopes, each one ends in .read instead.
 
-Start sign-in:
+Start sign-in (launch.html):
 
 ```js
 return FHIR.oauth2.authorize({
@@ -316,7 +330,7 @@ return FHIR.oauth2.authorize({
 });
 ```
 
-Back from sign-in:
+Back from sign-in (app.js, which index.html loads):
 
 ```js
 client = await FHIR.oauth2.ready();
