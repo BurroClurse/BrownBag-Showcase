@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,511 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,512 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name. The test also checks that the QR codes and the patient summary say what the screen says. These tests can change as Brown Bag does, and the numbers update by themselves.
 
@@ -265,7 +265,7 @@ Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, whic
 2. Press the button with Miley's name on it. For the lock, choose **Use a password instead**, type four words like brown bag demo lock in both boxes, then press **Save password**.
 3. Under **Add another**, press **Connect** on **Valley Clinic**, then press **Done**.
 4. **Success:** **My medicines** shows Miley's allergies and medicines from both places, and **Check them** asks about where the two places disagree.
-5. To see what staff see, press **Show my QR code** and tap the blurred code to see its 6 digits. Press **Other ways to share** ▸ **Send the link** ▸ **Copy link**, close Brown Bag with its **X**, then press **Open the staff page** and type the 6 digits.
+5. To see what staff see, press **Show my QR code**, then **Show 6-digit code** to see its 6 digits. Press **Share** ▸ **Send the link** ▸ **Copy link**, close Brown Bag with its **X**, then press **Open the staff page** and type the 6 digits.
 6. When you're done, open the tab on the left edge and press **Delete Session**.
 
 Scanning the QR code with your own phone won't work in the demo, so use **Open the staff page**. In the video Brown Bag runs on my own test server, and I connect Epic's sandbox too, with Epic's public test login.
