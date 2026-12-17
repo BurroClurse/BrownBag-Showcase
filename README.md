@@ -255,7 +255,7 @@ Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, whic
 | --- | --- |
 | <small>First link to open</small> | <small>[The demo link at the top of this page](#brown-bag)</small> |
 | <small>When</small> | <small>Daily, 8 AM to 11 PM Central. Each visit lasts 15 minutes, then it's wiped.</small> |
-| <small>Sandbox</small> | <small>SMART Health IT's sandbox, plus Valley Clinic, a made-up second clinic on the demo's own test server</small> |
+| <small>Sandbox</small> | <small>SMART Health IT's sandbox and Epic's sandbox (sign in with one of [Epic's test logins](https://fhir.epic.com/Documentation?docId=testpatients)), plus Valley Clinic, a made-up second clinic on the demo's own test server</small> |
 | <small>Launch type</small> | <small>Standalone patient launch</small> |
 | <small>Settings to enter</small> | <small>None. The test patient's button already has them.</small> |
 
