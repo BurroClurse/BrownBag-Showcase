@@ -70,7 +70,7 @@ Each week the matching test from the top of the page runs thousands of made-up p
 
 ### Signing in to Brown Bag
 
-Brown Bag has no accounts and no server, so signing in to the app means unlocking the list saved on the phone. The patient sets the lock the first time: a passkey (Face ID or a fingerprint) or a password of 15 or more characters. A password lock's list has one random key, kept encrypted (wrapped) under a key made from the password (PBKDF2); a passkey lock makes the key from the passkey (WebAuthn PRF, then HKDF). Without the password or passkey there's no key, so nothing opens. Brown Bag locks itself after 5 minutes without a tap, or 5 minutes away from it, and forgets the key. Signing in to a health system, below, is separate: it's how records come in, and the passes it gives are kept encrypted under the list's key.
+Brown Bag has no accounts and no server, so signing in just unlocks the list saved on the phone. The patient picks a passkey (Face ID or a fingerprint) or a password of 15 or more characters. The password makes a key with PBKDF2, and that key wraps the list's own random key. A passkey lock makes the list's key straight from the passkey, with WebAuthn PRF and HKDF. Brown Bag locks again after 5 minutes without a tap, or 5 minutes away, and forgets the key.
 
 The password's key (vault.js):
 
@@ -93,7 +93,7 @@ The search list (Epic's and Oracle Health's public lists, Medicare and each stat
 
 ### Signing in to a health system
 
-A SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public client, asking only to read. Brown Bag finds the sign-in page in the server's SMART configuration and asks for v2 scopes where offered, v1 where not. OpenID Connect says who signed in, and Brown Bag checks the ID token with the place's own key before keeping anything; if it doesn't check, nothing is added. A refresh token, where the server gives one, keeps the list current; it's encrypted on the phone and revoked on Sign out where allowed. Epic's sandbox gives none, so Brown Bag registers the phone with Epic (OAuth 2.0 dynamic client registration) with a private key the browser won't let out, then gets new access tokens with a signed assertion (the JWT bearer grant, RFC 7523). [Requirement 3](#requirement-3-smart-workflow-and-settings) has the settings, in plain words.
+Brown Bag uses a SMART App Launch standalone patient launch, with OAuth 2.0 and PKCE as a public client, and only asks to read. The server's SMART configuration says where to sign in. Before keeping anything, Brown Bag checks the OpenID Connect ID token with the server's own key. A refresh token keeps the list current and is encrypted on the phone. Epic's sandbox doesn't give one, so Brown Bag registers the phone with Epic (dynamic client registration) and gets new tokens by signing a request with a key the browser won't let out (the JWT bearer grant, RFC 7523). [Requirement 3](#requirement-3-smart-workflow-and-settings) has the settings in plain words.
 
 ### Reads
 
