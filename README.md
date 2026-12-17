@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,512 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,518 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name. The test also checks that the QR codes and the patient summary say what the screen says. These tests can change as Brown Bag does, and the numbers update by themselves.
 
