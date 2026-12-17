@@ -58,21 +58,40 @@ Each merged list pairs a patient's records with a second clinic's changed copy: 
 
 ## Back end: what happens behind the screen
 
-For developers. Everything runs in the browser, talking only to the health system, RxNav (NLM's medicine lookup) and a public demo host for health links. It follows the five SMART Health Link steps:
+Everything runs in the browser, talking only to the health system, RxNav (NLM's medicine lookup) and a public demo host for health links. It follows the five SMART Health Link steps:
 
-1. **Retrieve:** SMART on FHIR sign-in, then FHIR reads ([Sign-in](#sign-in), [Reads](#reads)).
+1. **Retrieve:** SMART on FHIR sign-in, then FHIR reads ([Signing in to a health system](#signing-in-to-a-health-system), [Reads](#reads)).
 2. **Assemble:** an International Patient Summary ([The FHIR file](#the-fhir-file)).
-3. **Encrypt:** locked on the phone with a new key ([Storage and the lock](#storage-and-the-lock), [The QR code](#the-qr-code)).
+3. **Encrypt:** locked on the phone with a new key ([Storage](#storage), [The QR code](#the-qr-code)).
 4. **Upload:** only the locked files go to a host that can't read them ([The QR code](#the-qr-code)).
 5. **Share:** the QR code holds the link and key; staff add the 6-digit code ([The QR code](#the-qr-code)).
 
 Each week the matching test from the top of the page runs thousands of made-up patients through these same steps.
 
+### Signing in to Brown Bag
+
+Brown Bag has no accounts and no server, so signing in to the app means unlocking the list saved on the phone. The patient sets the lock the first time: a passkey (Face ID or a fingerprint) or a password of 15 or more characters. A password lock's list has one random key, kept encrypted (wrapped) under a key made from the password (PBKDF2); a passkey lock makes the key from the passkey (WebAuthn PRF, then HKDF). Without the password or passkey there's no key, so nothing opens. Brown Bag locks itself after 5 minutes without a tap, or 5 minutes away from it, and forgets the key. Signing in to a health system, below, is separate: it's how records come in, and the passes it gives are kept encrypted under the list's key.
+
+The password's key (vault.js):
+
+```js
+export function keyFromPassword(password, salt) {
+  return deriveKeyFromPin(String(password).normalize("NFKC"), salt);
+}
+```
+
+The wrap that keeps the list's key under it (lock.js):
+
+```js
+var salt = randomBytes(16);
+var wrapped = await encryptJSON(await keyFromPassword(password, salt), toBase64Url(bytes));
+```
+
 ### Finding a place
 
 The search list (Epic's and Oracle Health's public lists, Medicare and each state's Medicaid) lives on the phone, so nothing typed leaves it. Only two test systems connect for now: the SMART Health IT sandbox and Epic's sandbox.
 
-### Sign-in
+### Signing in to a health system
 
 A SMART App Launch standalone patient launch: OAuth 2.0 with PKCE, as a public client, asking only to read. Brown Bag finds the sign-in page in the server's SMART configuration and asks for v2 scopes where offered, v1 where not. OpenID Connect says who signed in, and Brown Bag checks the ID token with the place's own key before keeping anything; if it doesn't check, nothing is added. A refresh token, where the server gives one, keeps the list current; it's encrypted on the phone and revoked on Sign out where allowed. Epic's sandbox gives none, so Brown Bag registers the phone with Epic (OAuth 2.0 dynamic client registration) with a private key the browser won't let out, then gets new access tokens with a signed assertion (the JWT bearer grant, RFC 7523). [Requirement 3](#requirement-3-smart-workflow-and-settings) has the settings, in plain words.
 
@@ -93,24 +112,9 @@ try {
 }
 ```
 
-### Storage and the lock
+### Storage
 
-Everything health-related is encrypted on the phone with AES-GCM. A password lock's list has one random key, kept encrypted (wrapped) under a key made from the password (PBKDF2); a passkey lock makes the key from the passkey (WebAuthn PRF, then HKDF). Delete my data switches off health links and revokes sign-ins before erasing.
-
-The password's key (vault.js):
-
-```js
-export function keyFromPassword(password, salt) {
-  return deriveKeyFromPin(String(password).normalize("NFKC"), salt);
-}
-```
-
-The wrap that keeps the list's key under it (lock.js):
-
-```js
-var salt = randomBytes(16);
-var wrapped = await encryptJSON(await keyFromPassword(password, salt), toBase64Url(bytes));
-```
+Everything health-related is encrypted on the phone with AES-GCM, under the list's key from [Signing in to Brown Bag](#signing-in-to-brown-bag). Delete my data switches off health links and revokes health system sign-ins before erasing.
 
 Locking the list itself (vault.js):
 
@@ -199,7 +203,7 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 | <small>Health data</small> | <small>Used for</small> |
 | --- | --- |
 | <small>[HL7 FHIR](https://hl7.org/fhir/R4/) R4 (4.0.1)</small> | <small>[Reads](#reads), [the QR code](#the-qr-code), [the FHIR file](#the-fhir-file)</small> |
-| <small>[SMART App Launch](https://hl7.org/fhir/smart-app-launch/STU2/) 2.0, v2 scopes (v1 for older servers)</small> | <small>[Sign-in](#sign-in): a standalone patient launch</small> |
+| <small>[SMART App Launch](https://hl7.org/fhir/smart-app-launch/STU2/) 2.0, v2 scopes (v1 for older servers)</small> | <small>[Signing in to a health system](#signing-in-to-a-health-system): a standalone patient launch</small> |
 | <small>[US Core](https://hl7.org/fhir/us/core/STU9/) 9.0.0, [CARIN Blue Button](https://hl7.org/fhir/us/carin-bb/STU2.2/) 2.2.0</small> | <small>The records and claims it [reads](#reads)</small> |
 | <small>[IPS](https://hl7.org/fhir/uv/ips/2.0.1/) 2.0.1</small> | <small>[The FHIR file](#the-fhir-file)</small> |
 | <small>[SMART Health Cards and Links](https://hl7.org/fhir/uv/smart-health-cards-and-links/STU1/) 1.0.0</small> | <small>Ideas from Cards for [the QR code](#the-qr-code)'s trimmed Bundle, and Links for [the health link](#the-qr-code)</small> |
@@ -207,10 +211,10 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 | <small>Security and access</small> | <small>Used for</small> |
 | --- | --- |
-| <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Sign-in](#sign-in), as a public client (the stronger PKCE method)</small> |
+| <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) + [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>[Signing in to a health system](#signing-in-to-a-health-system), as a public client (the stronger PKCE method)</small> |
 | <small>[OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [revocation](https://www.rfc-editor.org/rfc/rfc7009)</small> | <small>Who signed in (the ID token, checked with the place's key), and ending it on sign out</small> |
-| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#storage-and-the-lock) and the QR code (newest WebAuthn; passkeys resist phishing)</small> |
-| <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#storage-and-the-lock) and the health link (256-bit AES, the strongest key size)</small> |
+| <small>[Web Crypto](https://www.w3.org/TR/2017/REC-WebCryptoAPI-20170126/) Level 1, [WebAuthn](https://www.w3.org/TR/webauthn-3/) Level 3 PRF</small> | <small>[The lock](#signing-in-to-brown-bag) and the QR code (newest WebAuthn; passkeys resist phishing)</small> |
+| <small>[AES-GCM](https://csrc.nist.gov/pubs/sp/800/38/d/final), [PBKDF2](https://www.rfc-editor.org/rfc/rfc8018), [HKDF](https://www.rfc-editor.org/rfc/rfc5869), [JWE](https://www.rfc-editor.org/rfc/rfc7516)</small> | <small>[The lock](#signing-in-to-brown-bag) and the health link (256-bit AES, the strongest key size)</small> |
 | <small>[CSP](https://www.w3.org/TR/CSP3/) Level 3</small> | <small>What each page may contact (newest CSP level)</small> |
 | <small>[WCAG](https://www.w3.org/TR/WCAG22/) 2.2 AA</small> | <small>The target; spot checks so far with axe, VoiceOver and TalkBack</small> |
 
@@ -338,7 +342,7 @@ Back from sign-in (app.js, which index.html loads):
 client = await FHIR.oauth2.ready();
 ```
 
-[Sign-in](#sign-in) in the Back end has the technical version, including how Epic's sandbox stays connected.
+[Signing in to a health system](#signing-in-to-a-health-system) in the Back end has the technical version, including how Epic's sandbox stays connected.
 
 ### Requirement 4: Accurate and understandable information
 
