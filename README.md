@@ -52,7 +52,7 @@ Each merged list pairs a patient's records with a second clinic's changed copy: 
 
 **The person checking medicines**
 - They scan the QR code and type the 6 digits. They see the name, birth date and allergies, then the medicines, each with its source and when that source last updated. Medicines in the same class are marked. The patient's answers come first, with what each other record says, then what's still open. They're told what the patient didn't share, and when someone with proxy access signed in instead.
-- **Save patient summary** saves an International Patient Summary (IPS), a standard health record file in FHIR JSON, such as patient-summary-2026-12-18.json ([see inside](#the-fhir-file)).
+- **Save patient summary** saves an International Patient Summary (IPS), a standard health record file, as FHIR JSON: patient-summary-YYYY-MM-DD.json ([see inside](#the-fhir-file)).
 
 [Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1¾ minutes, no sound, with a made-up test patient)
 
