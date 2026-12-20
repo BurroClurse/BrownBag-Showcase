@@ -7,7 +7,7 @@
 *By Tyler Beattie*
 
 **[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**\
-*This is a showcase page. Brown Bag's code is private, and only a few short snippets of it are shown here. The demo link above streams from a server with a made-up patient, daily, 8 AM to 11 PM Central, 15 minutes a visit.*
+*This is a showcase page. Brown Bag's code is private, and only a few short snippets of it are shown here. The demo link above streams from a server with a made-up patient, at any hour for now, 15 minutes a visit.*
 
 Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag matches the same medicine across sources, asks you when something doesn’t line up, and puts one clear list on your phone. A healthcare worker scans a QR code to see it. The name comes from the “brown bag” review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
 
@@ -267,7 +267,7 @@ Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, whic
 | <small>What</small> | <small>Details</small> |
 | --- | --- |
 | <small>First link to open</small> | <small>[The demo link at the top of this page](#brown-bag)</small> |
-| <small>When</small> | <small>Daily, 8 AM to 11 PM Central. Each visit lasts 15 minutes, then it's wiped.</small> |
+| <small>When</small> | <small>Any hour, day or night, for now. Each visit lasts 15 minutes, then it's wiped.</small> |
 | <small>Sandbox</small> | <small>SMART Health IT's sandbox and Epic's sandbox (sign in with one of [Epic's test logins](https://fhir.epic.com/Documentation?docId=testpatients)), plus Valley Clinic, a made-up second clinic on the demo's own test server</small> |
 | <small>Launch type</small> | <small>Standalone patient launch</small> |
 | <small>Settings to enter</small> | <small>None. The test patient's button already has them.</small> |
