@@ -388,11 +388,11 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 
 **Why it's a FHIR file.** The summary is structured FHIR data, the same standard EHRs use, with standard codes such as RxNorm for medicines. A PDF would still have to be retyped. This file doesn't. An EHR that reads IPS could bring it straight into the patient's chart and update their medicine and allergy lists automatically, with a nurse or pharmacist checking the changes before they're saved. That's where Kill the Clipboard is headed, and it's where I want Brown Bag to go. It hasn't been tried with a real EHR yet.
 
-**Working now,** with made-up test patients: the health link and its 6-digit code on the course's demo host, the backup code with no signal, the staff page, opening the link in the course's SMART Health Links viewer, and the IPS file.
+**Working now,** with made-up test patients: the health link and its 6-digit code on the course's demo host, the backup code with no signal, the staff page, the IPS file, and opening the link in the course's SMART Health Links viewer and in [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader). CMS's reader scans the code, asks for the 6 digits and unlocks all three files.
 
 **What's next.** None of these is built yet.
 - **My own health link host.** It would delete the locked files when a link ends, keep one link current as the list changes, and show the patient each time their list was opened, with the name the opener gives. For now the course's demo host keeps every file.
-- **Straight into a chart.** Testing the IPS file with an EHR that can bring it in, and the link with [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader).
+- **Straight into a chart.** Testing the IPS file with an EHR that can bring it in.
 - **The visit coming back.** CMS's Kill the Clipboard pledge says visit records should go back to patients in the same format, when possible. Brown Bag would bring a clinic's FHIR visit summary into the list, so a dose changed at one visit is on the list at the next.
 - **Proving who the patient is.** An identity check through an approved identity service, at the level CMS asks for, and a connection to a CMS Aligned Network to reach real hospitals.
 - **More of the patient's medicines.** Medicare Part D pharmacy fills through CMS's Blue Button (designed, waiting on Medicare's approval), and Oracle Health's sandbox as the next source.
