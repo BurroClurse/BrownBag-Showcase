@@ -380,7 +380,7 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 
 **Beyond the Clipboard.** The QR code holds a SMART Health Link to an [International Patient Summary](https://hl7.org/fhir/uv/ips/2.0.1/) (IPS), HL7's standard FHIR document for a patient's health summary, and test copies pass HL7's validator with 0 errors. It's structured data with standard codes, such as RxNorm for medicines. A PDF would still have to be retyped. This file doesn't. An EHR that reads IPS could bring it straight into the patient's chart and update their medicine and allergy lists automatically, with a nurse or pharmacist checking the changes before they're saved. That's where Kill the Clipboard is headed, and it's where I want Brown Bag to go. It hasn't been tried with a real EHR yet.
 
-**Working now,** with made-up test patients: the health link, the backup code, the staff page and the IPS file. The course's SMART Health Links viewer and [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) both open the link, and CMS's reader shows the patient's name and birth date.
+**Working now,** with made-up test patients: the health link, the backup code, the staff page and the IPS file. The course's SMART Health Links viewer and [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) both open the link, and CMS's reader shows the patient's name and birth date. To see what staff open, follow step 5 of [How to launch it](#course-requirements).
 
 **What's next.** Planned, not built yet:
 - **My own health link host.** It would delete the locked files when a link ends and show the patient each time their list is opened.
@@ -388,7 +388,10 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 - **The visit coming back.** A clinic's FHIR visit summary brought back into the list, as CMS's pledge asks.
 - **Proving who the patient is.** An ID.me check that the patient is who they say, at the level CMS asks for, and a CMS Aligned Network to reach real hospitals.
 - **More of the patient's medicines.** Medicare Part D fills through CMS's Blue Button (waiting on Medicare's approval), and Oracle Health's sandbox.
+- **The rest of the clipboard.** Health history and the insurance card, which CMS's guide for clinics lists beside medicines and allergies.
 - **Choosing what to share.** Leaving one medicine out of the QR code, with a note so staff know.
+
+**Can you help?** I'm looking for an EHR team that can bring in an IPS file, to test it straight into a chart, and a pharmacist to check how Brown Bag matches medicines. You can reach me through [Questions and comments](#questions-and-comments).
 
 ## Questions and comments
 
