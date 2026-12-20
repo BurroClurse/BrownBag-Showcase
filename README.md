@@ -29,7 +29,7 @@ _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirem
 
 It works only with made-up test patients, on Epic's and SMART Health IT's test systems.
 
-**Tested so far:** <!-- showcase-stats -->_3,520 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
+**Tested so far:** <!-- showcase-stats -->_3,527 automated tests · 131,180 merged lists from 1,672 made-up patients · 38 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator_
 
 Each merged list pairs a patient's records with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription, a missing medicine or code, or another name. The test also checks that the QR codes and the patient summary say what the screen says. These tests can change as Brown Bag does, and the numbers update by themselves.
 
@@ -388,7 +388,7 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 
 **Why it's a FHIR file.** The summary is structured FHIR data, the same standard EHRs use, with standard codes such as RxNorm for medicines. A PDF would still have to be retyped. This file doesn't. An EHR that reads IPS could bring it straight into the patient's chart and update their medicine and allergy lists automatically, with a nurse or pharmacist checking the changes before they're saved. That's where Kill the Clipboard is headed, and it's where I want Brown Bag to go. It hasn't been tried with a real EHR yet.
 
-**Working now,** with made-up test patients: the health link and its 6-digit code on the course's demo host, the backup code with no signal, the staff page, the IPS file, and opening the link in the course's SMART Health Links viewer and in [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader). CMS's reader scans the code, asks for the 6 digits and unlocks all three files.
+**Working now,** with made-up test patients: the health link and its 6-digit code on the course's demo host, the backup code with no signal, the staff page, the IPS file, and opening the link in the course's SMART Health Links viewer and in [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader). CMS's reader scans the code, asks for the 6 digits, unlocks all three files and shows the patient's name and birth date.
 
 **What's next.** None of these is built yet.
 - **My own health link host.** It would delete the locked files when a link ends, keep one link current as the list changes, and show the patient each time their list was opened, with the name the opener gives. For now the course's demo host keeps every file.
