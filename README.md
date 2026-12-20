@@ -13,7 +13,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the password, then the connected places in Health records.">
 
-[Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
+[Watch my demonstration video, 8 minutes](https://www.youtube.com/watch?v=m-BcCwafits) · [Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
 _**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements](#course-requirements). It has what I changed from the starter, the SMART permissions/settings and each requirement._
 
@@ -247,7 +247,20 @@ The health and security standards Brown Bag uses, for reviewers and developers. 
 
 ## Course requirements
 
-Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, which asks each app's page to answer six requirements. My demonstration video shows each one working, with the code; this is the short version.
+Brown Bag started as my project for a course on HL7 FHIR and SMART on FHIR, which asks each app's page to answer six requirements. [My demonstration video](https://www.youtube.com/watch?v=m-BcCwafits) shows each one working, with the code; this is the short version. I recorded it on December 19, 2026, and the app may have changed since.
+
+**Where each one is in the video**
+
+| <small>Time</small> | <small>What it shows</small> |
+| --- | --- |
+| <small>[0:00](https://www.youtube.com/watch?v=m-BcCwafits&t=0s)</small> | <small>Requirement 1: the app and its purpose</small> |
+| <small>[1:14](https://www.youtube.com/watch?v=m-BcCwafits&t=74s)</small> | <small>Requirement 3: SMART sign-in, settings and code</small> |
+| <small>[3:16](https://www.youtube.com/watch?v=m-BcCwafits&t=196s)</small> | <small>Requirement 2: FHIR requests</small> |
+| <small>[3:35](https://www.youtube.com/watch?v=m-BcCwafits&t=215s)</small> | <small>Signing in to Epic's sandbox</small> |
+| <small>[4:07](https://www.youtube.com/watch?v=m-BcCwafits&t=247s)</small> | <small>Requirement 4: one list, and missing data</small> |
+| <small>[5:18](https://www.youtube.com/watch?v=m-BcCwafits&t=318s)</small> | <small>Requirement 6: Kill the Clipboard</small> |
+| <small>[7:15](https://www.youtube.com/watch?v=m-BcCwafits&t=435s)</small> | <small>How I tested it</small> |
+| <small>[7:44](https://www.youtube.com/watch?v=m-BcCwafits&t=464s)</small> | <small>Requirement 5: responsible development</small> |
 
 **How to launch it.** You can open it yourself with the demo link at the top of this page. My video shows the same launch, with the code behind it.
 
