@@ -378,25 +378,19 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 **What the patient gets out of it**
 - **They stop writing it out from memory.** The list comes from their own records at each health system they sign in to, with the names and strengths those records use.
 - **They walk in with one list, already settled.** Brown Bag joins the same medicine from every place and asks them, at home and at their own pace, about anything the records disagree on. Staff see their answers instead of a guess.
-- **Every place sees the same list.** A new specialist, the ER and the pharmacy counter each see it when the patient shows the code, with where each medicine came from.
 - **They stay in charge of it.** Nobody can open the list without the QR code and the 6 digits the patient says out loud, so a photo of the code isn't enough. The link ends at 11:59 PM the next day, or sooner if they switch it off, and Delete my data switches off their links.
-- **It still works with no signal.** The backup code carries the list itself.
 
-**What it shares, and how.** The QR code holds a SMART Health Link to the patient's name, birth date, allergies and medicines, where each one came from, and their answers. Brown Bag builds that list as an [International Patient Summary](https://hl7.org/fhir/uv/ips/2.0.1/) (IPS), HL7's standard FHIR document for a patient's health summary, and test copies pass HL7's validator with 0 errors. The phone locks it before it goes anywhere. The key rides inside the QR code, so the host only ever holds files it can't read. [The QR code](#the-qr-code) has the technical steps.
+**Why it's a FHIR file.** The QR code holds a SMART Health Link to an [International Patient Summary](https://hl7.org/fhir/uv/ips/2.0.1/) (IPS), HL7's standard FHIR document for a patient's health summary, and test copies pass HL7's validator with 0 errors. It's structured data with standard codes, such as RxNorm for medicines. A PDF would still have to be retyped. This file doesn't. An EHR that reads IPS could bring it straight into the patient's chart and update their medicine and allergy lists automatically, with a nurse or pharmacist checking the changes before they're saved. That's where Kill the Clipboard is headed, and it's where I want Brown Bag to go. It hasn't been tried with a real EHR yet.
 
-**What staff open.** They scan the code, type the 6 digits and see the list in their browser. Allergies come first, then each medicine with its source and when that source last updated, the patient's answers, and what's still open to ask about. One button, **Save patient summary**, saves the IPS file. Nobody types the list in again.
-
-**Why it's a FHIR file.** The summary is structured FHIR data, the same standard EHRs use, with standard codes such as RxNorm for medicines. A PDF would still have to be retyped. This file doesn't. An EHR that reads IPS could bring it straight into the patient's chart and update their medicine and allergy lists automatically, with a nurse or pharmacist checking the changes before they're saved. That's where Kill the Clipboard is headed, and it's where I want Brown Bag to go. It hasn't been tried with a real EHR yet.
-
-**Working now,** with made-up test patients: the health link and its 6-digit code on the course's demo host, the backup code with no signal, the staff page, the IPS file, and opening the link in the course's SMART Health Links viewer and in [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader). CMS's reader scans the code, asks for the 6 digits, unlocks all three files and shows the patient's name and birth date.
+**Working now,** with made-up test patients: the health link, the backup code, the staff page and the IPS file. The course's SMART Health Links viewer and [CMS's open-source Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) both open the link, and CMS's reader shows the patient's name and birth date.
 
 **What's next.** None of these is built yet.
-- **My own health link host.** It would delete the locked files when a link ends, keep one link current as the list changes, and show the patient each time their list was opened, with the name the opener gives. For now the course's demo host keeps every file.
+- **My own health link host.** It would delete the locked files when a link ends and show the patient each time their list is opened.
 - **Straight into a chart.** Testing the IPS file with an EHR that can bring it in.
-- **The visit coming back.** CMS's Kill the Clipboard pledge says visit records should go back to patients in the same format, when possible. Brown Bag would bring a clinic's FHIR visit summary into the list, so a dose changed at one visit is on the list at the next.
-- **Proving who the patient is.** An identity check through an approved identity service, at the level CMS asks for, and a connection to a CMS Aligned Network to reach real hospitals.
-- **More of the patient's medicines.** Medicare Part D pharmacy fills through CMS's Blue Button (designed, waiting on Medicare's approval), and Oracle Health's sandbox as the next source.
-- **Choosing what to share.** Leaving one medicine out of the QR code for privacy, with a note so staff know something was held back.
+- **The visit coming back.** A clinic's FHIR visit summary brought back into the list, as CMS's pledge asks.
+- **Proving who the patient is.** An identity check at the level CMS asks for, and a CMS Aligned Network to reach real hospitals.
+- **More of the patient's medicines.** Medicare Part D fills through CMS's Blue Button (waiting on Medicare's approval), and Oracle Health's sandbox.
+- **Choosing what to share.** Leaving one medicine out of the QR code, with a note so staff know.
 
 ## Questions and comments
 
