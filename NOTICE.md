@@ -34,6 +34,11 @@ registered trademarks of SNOMED International.
 
 ## Trademarks
 
+HL7® and FHIR® are registered trademarks of Health Level Seven International,
+registered with the United States Patent and Trademark Office. Their use here
+doesn't mean HL7 approves or endorses Brown Bag. ID.me, named in Brown Bag's
+plans, may be a trademark of its owner.
+
 Epic is a trademark of Epic Systems Corporation. Oracle is a registered
 trademark of Oracle and/or its affiliates. Other names may be trademarks of
 their respective owners. Brown Bag isn't affiliated with or endorsed by any of
