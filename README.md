@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_3,593 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_3,605 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -68,7 +68,7 @@ Brown Bag runs in the browser, with no server of its own.
 | <small>[SMART Health Cards and Links](https://hl7.org/fhir/uv/smart-health-cards-and-links/STU1/) 1.0.0</small> | <small>The health link, and ideas from Cards for the backup code</small> |
 | <small>RxNorm, NDC, SNOMED CT, LOINC, UCUM</small> | <small>Medicine, package, allergy, document and unit codes</small> |
 | <small>**Security and access**</small> | <small>&nbsp;</small> |
-| <small>[SMART App Launch](https://hl7.org/fhir/smart-app-launch/STU2/) 2.0, v2 scopes (v1 for older servers)</small> | <small>Signing in to a health system: a standalone patient launch</small> |
+| <small>[SMART App Launch](https://hl7.org/fhir/smart-app-launch/STU2.2/) 2.2.0, v2 scopes (v1 for older servers)</small> | <small>Signing in to a health system: a standalone patient launch</small> |
 | <small>[OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749) with [PKCE](https://www.rfc-editor.org/rfc/rfc7636) S256</small> | <small>Signing in as a public client, with no secret to leak</small> |
 | <small>[JWT bearer grant](https://www.rfc-editor.org/rfc/rfc7523) with dynamic client registration</small> | <small>Staying connected to Epic's sandbox</small> |
 | <small>[OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html), [token revocation](https://www.rfc-editor.org/rfc/rfc7009)</small> | <small>Checking who signed in, and ending it on sign out</small> |
