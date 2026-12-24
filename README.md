@@ -13,7 +13,11 @@
 
 [<img src="assets/showcase-button-video.png" width="320" alt="Watch my demonstration video, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
-Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag matches the same medicine across sources, asks you when something doesn’t line up, and puts one clear list on your phone. A healthcare worker scans a QR code to see it. The name comes from the “brown bag” review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
+## Why Brown Bag?
+
+Your doctor, hospital and pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag puts them in one clear list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
+
+The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
 **Tested so far:** <!-- showcase-stats -->_3,579 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
