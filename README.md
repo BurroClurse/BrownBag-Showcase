@@ -8,8 +8,7 @@
 
 **Designed by a registered nurse** with 12+ years of experience and HL7's FHIR App Builder Credential, finishing a master's in Health Information Management (informatics and data analytics). Also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
 
-[<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)
-
+[<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)\
 *Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The steps are under [Course requirements](#course-requirements). Brown Bag's code is private.*
 
 [<img src="assets/showcase-button-video.png" width="320" alt="Watch my demonstration video, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
