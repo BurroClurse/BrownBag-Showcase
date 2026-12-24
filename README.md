@@ -17,8 +17,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 **Tested so far:** <!-- showcase-stats -->_3,579 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
-<img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the password, then the connected places in Health records.">
-
+<img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. The same medicine shows once, so Zoloft and sertraline are one card.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time, like how much you take or whether you still take it. "I'm not sure" is always an answer.
@@ -34,9 +33,9 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 **The patient**
 - They set a passkey (Face ID or a fingerprint) or a password, then connect a health record. If its name or birth date doesn't match theirs, Brown Bag asks before keeping anything.
 - **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from. They can mark one As needed or Not taking, or add their own.
-- Where the records disagree, Brown Bag asks which is right.<br><br><img src="assets/readme-tour-2.gif" width="160" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
-- **Show my QR code** opens the health link, or the backup code with no signal.<br><br><img src="assets/readme-tour-3.gif" width="160" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
-- **Delete my data** switches off health links and ends sign-ins, then erases the list.<br><br><img src="assets/readme-tour-4.gif" width="160" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
+- Where the records disagree, Brown Bag asks which is right.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
+- **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
+- **Delete my data** switches off health links and ends sign-ins, then erases the list.<br><img src="assets/readme-tour-4.gif" width="160" vspace="6" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
 
 **The person checking medicines**
 - They scan the QR code, type the 6 digits and see the allergies and medicines, each with its source and date. The patient's answers come first, with what each record said, then what's still open.
