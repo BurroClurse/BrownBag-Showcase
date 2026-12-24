@@ -8,16 +8,17 @@
 
 **Designed by a registered nurse** with 12+ years of experience and HL7's FHIR App Builder Credential, finishing a master's in Health Information Management (informatics and data analytics). Also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
 
-**[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**\
+[<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)
+
 *Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The steps are under [Course requirements](#course-requirements). Brown Bag's code is private.*
+
+[<img src="assets/showcase-button-video.png" width="320" alt="Watch my demonstration video, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
 Your doctor, the ER, your hospital and your pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag matches the same medicine across sources, asks you when something doesn’t line up, and puts one clear list on your phone. A healthcare worker scans a QR code to see it. The name comes from the “brown bag” review, where you bring every pill bottle, vitamin and over-the-counter medicine you take to go through with a pharmacist or doctor.
 
 **Tested so far:** <!-- showcase-stats -->_3,579 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" alt="Tour, part 1: unlocking with the password, then the connected places in Health records.">
-
-[Watch my demonstration video, 8 minutes](https://www.youtube.com/watch?v=m-BcCwafits) · [Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. The same medicine shows once, so Zoloft and sertraline are one card.
