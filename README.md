@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_3,605 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_3,611 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
