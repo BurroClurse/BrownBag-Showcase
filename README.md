@@ -4,7 +4,9 @@
 
 ### Every pill bottle, without the bag.
 
-*By Tyler Beattie*
+*By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)*
+
+**Designed by a registered nurse** with 12+ years of experience and HL7's FHIR App Builder Credential, finishing a master's in Health Information Management (informatics and data analytics). Also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
 
 **[Try Brown Bag (test patients only)](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)**\
 *This is a showcase page. Brown Bag's code is private, and only a few short snippets of it are shown here. The demo link above streams from a server with a made-up patient, at any hour for now, 15 minutes a visit.*
@@ -15,7 +17,7 @@ Your doctor, the ER, your hospital and your pharmacy each keep their own list of
 
 [Watch my demonstration video, 8 minutes](https://www.youtube.com/watch?v=m-BcCwafits) · [Watch a silent tour of the app, 1¾ minutes](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) · [QR code for this page](assets/showcase-qr.png)
 
-_**Reviewing it for the FHIR App Builder Credential?** Start at [Course requirements and Kill the Clipboard](#course-requirements). It has what I changed from the starter, the SMART permissions/settings and each requirement._
+_**I earned HL7's FHIR App Builder Credential with Brown Bag.** [Course requirements and Kill the Clipboard](#course-requirements) has what I changed from the starter, the SMART permissions/settings and each requirement._
 
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. It matches the same medicine across them by its RxNorm code and ingredients, so Zoloft and sertraline are one card. You can add anything else yourself. Nothing is overwritten, and a near match gets a note, never a join.
@@ -395,7 +397,7 @@ At a new doctor, an urgent care or the ER, the patient gets a clipboard: write d
 
 ## Questions and comments
 
-Questions, ideas, or a mistake on this page? [Open an issue](https://github.com/BurroClurse/BrownBag-Showcase/issues). Use made-up details only, never real health information.
+Questions, ideas, or a mistake on this page? [Open an issue](https://github.com/BurroClurse/BrownBag-Showcase/issues). Use made-up details only, never real health information. To reach me privately, message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9).
 
 ## Copyright
 
