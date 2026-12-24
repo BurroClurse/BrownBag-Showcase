@@ -109,7 +109,9 @@ Medicine lists that don't match are how mistakes happen at a new visit, a hospit
 - **The rest of the clipboard,** like health history and the insurance card.
 - **Choosing what to share,** with a note so staff know something was left out.
 
-**Can you help?** I'm looking for an EHR team that can bring in an IPS file, and a pharmacist to check how Brown Bag matches medicines. [Get in touch](#questions-and-comments).
+**Can you help?**
+- **Pharmacists:** [answer a short form](https://tally.so/r/RWL26d) on whether pairs of medicines are the same, to help check how Brown Bag matches them. Every patient in it is made up, and some answers are better than none.
+- **EHR teams:** I'm looking for one that can bring in an IPS file. [Get in touch](#questions-and-comments).
 
 ## Questions and comments
 
