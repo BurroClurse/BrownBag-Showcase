@@ -1,11 +1,12 @@
 Copyright (c) 2026 Tyler Beattie. All rights reserved.
 
 This repository is a showcase of Brown Bag. It holds the text, pictures and
-any recordings that describe the app. It holds none of Brown Bag's code
-apart from the short snippets the page shows; the app itself is private.
+any recordings that describe the app. It holds none of Brown Bag's code;
+the app itself is private. Earlier versions of the page showed short code
+snippets, which are covered by the same terms.
 
 No license is granted to copy, use, modify, publish, distribute or sell
-the text, pictures or recordings here, or to make works based on them,
+the text, pictures, recordings or snippets here, or to make works based on them,
 without the copyright holder's prior written permission.
 
 GitHub's Terms of Service let GitHub users view this repository and fork it
