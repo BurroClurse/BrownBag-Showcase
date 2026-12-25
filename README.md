@@ -19,13 +19,13 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_3,646 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 32 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_3,710 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 33 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. The same medicine shows once, so Zoloft and sertraline are one card.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time, like how much you take or whether you still take it. "I'm not sure" is always an answer.
-- **It points out what to ask about.** Two medicines with the same ingredient, or two of the same kind, get a note to ask your pharmacist.
+- **It points out what to ask about.** Two medicines with the same ingredient, two of the same kind, or one that matches an allergy on your list get a note to ask your pharmacist.
 - **You share it with a QR code.** Staff scan it and type a 6-digit code you tell them. A backup code works with no signal.
 
 *Brown Bag works only with made-up test patients for now, on Epic's and SMART Health IT's test systems. It isn't a medical device and doesn't give medical advice.*
