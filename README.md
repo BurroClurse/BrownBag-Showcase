@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_3,710 automated tests · 134,316 merged lists from 1,675 made-up patients · 43 ways records can disagree, across 33 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_3,867 automated tests · 137,526 merged lists from 1,675 made-up patients · 69 ways records can disagree, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -38,7 +38,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 - They set a passkey (Face ID or a fingerprint) or a password, then connect a health record. If its name or birth date doesn't match theirs, Brown Bag asks before keeping anything.
 - **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from. They can mark one As needed or Not taking, or add their own.
 - Where the records disagree, Brown Bag asks which is right.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
-- **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code."><br>&nbsp;
+- **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code, then swiping it away, crumpled into the bag."><br>&nbsp;
 - **Delete my data** switches off health links and ends sign-ins, then erases the list.<br><img src="assets/readme-tour-4.gif" width="160" vspace="6" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
 
 **The person checking medicines**
@@ -52,7 +52,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 Brown Bag runs in the browser, with no server of its own.
 
 1. **Retrieve.** The patient signs in to each health system with SMART on FHIR and OAuth 2.0. Brown Bag reads prescriptions, reported medicines, allergies and pharmacy claims through FHIR R4 APIs, and never writes anything back.
-2. **Reconcile.** Medicines are matched across places by RxNorm code, ingredients and form, with help from RxNav, the National Library of Medicine's lookup, which also turns pharmacy package codes (NDC) into RxNorm. A near match gets a note, never a join, and what each source sent is kept.
+2. **Reconcile.** Medicines are matched across places by RxNorm code, ingredients and form, with help from RxNav, the National Library of Medicine's lookup, which also turns pharmacy package codes (NDC) into RxNorm. A near match gets a note, never a join. A record with no code joins only after the patient confirms the medicine RxNav found for its name. What each source sent is kept.
 3. **Lock.** The list is encrypted on the phone with AES-GCM. A passkey, or a password of 15 or more characters, opens it.
 4. **Assemble.** The list becomes an International Patient Summary (IPS), a standard FHIR document meant for other health systems to read. Provenance shows what the patient changed.
 5. **Share.** A SMART Health Link carries it. The phone locks the files with a new key before they go to a host, which can't read them. The QR code holds the link and the key, and the host asks for the 6-digit code. The link ends at 11:59 PM the next day, or when the patient switches it off.
