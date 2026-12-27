@@ -11,7 +11,7 @@
 [<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)\
 *Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The steps are under [Course requirements](#course-requirements). Brown Bag's code is private.*
 
-[<img src="assets/showcase-button-video.png" width="320" alt="Watch my demonstration video, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
+[<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
 ## Why Brown Bag?
 
@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_4,239 automated tests · 141,448 merged lists from 1,675 made-up patients · 69 ways records can disagree, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_4,239 automated tests, run on every change to the app · 141,448 merged lists from 1,675 made-up patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
