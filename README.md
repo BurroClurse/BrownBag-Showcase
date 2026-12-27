@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_3,867 automated tests · 137,526 merged lists from 1,675 made-up patients · 69 ways records can disagree, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested so far:** <!-- showcase-stats -->_4,239 automated tests · 141,448 merged lists from 1,675 made-up patients · 69 ways records can disagree, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats --> · 0 errors from HL7's FHIR validator · opens in [CMS's Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -36,7 +36,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 **The patient**
 - They set a passkey (Face ID or a fingerprint) or a password, then connect a health record. If its name or birth date doesn't match theirs, Brown Bag asks before keeping anything.
-- **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from. They can mark one As needed or Not taking, or add their own.
+- **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from, and what the medicine is for when they tap to see it and the record says. They can mark one As needed or Not taking, or add their own.
 - Where the records disagree, Brown Bag asks which is right.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
 - **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code, then swiping it away, crumpled into the bag."><br>&nbsp;
 - **Delete my data** switches off health links and ends sign-ins, then erases the list.<br><img src="assets/readme-tour-4.gif" width="160" vspace="6" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
@@ -95,7 +95,7 @@ Medicine lists that don't match are how mistakes happen at a new visit, a hospit
 
 **What was hard.** Matching one medicine across health systems was the hardest part. The same medicine has many names and codes, and even coded records produce differences that pharmacists disagree on. Fitting a whole list in one QR code was hard too, so the backup code trims it and says what it trimmed.
 
-**Limits.** The health link uses the course's demo host, api.vaxx.link, for now. The backup code works with no signal, so nothing limits guesses at its 6 digits. Brown Bag doesn't read health problems, and accessibility has only had spot checks. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks and approval to connect to real health systems.
+**Limits.** The health link uses the course's demo host, api.vaxx.link, for now. The backup code works with no signal, so nothing limits guesses at its 6 digits. Brown Bag doesn't read a patient's list of health problems, only a reason written on a prescription, and accessibility has only had spot checks. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks and approval to connect to real health systems.
 
 **Tools and AI.** I built it with an AI coding assistant, Claude Code, and approved every decision. I checked the work with automated tests, hand checks, HL7's validator and a standards review. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
