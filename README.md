@@ -107,7 +107,7 @@ Medicine lists that don't match are how mistakes happen at a new visit, a hospit
 - **Proving who the patient is,** with an ID.me check, and a CMS Aligned Network to reach real hospitals.
 - **More records.** Medicare Part D fills (waiting on Medicare's approval), Oracle Health's sandbox and a clinic's visit summary.
 - **The rest of the clipboard,** like health history and the insurance card.
-- **Choosing what to share,** with a note so staff know something was left out.
+- **Leaving a medicine out for privacy,** with a note so staff know something was left out.
 
 **Can you help?**
 - **Pharmacists:** [answer a short form](https://tally.so/r/RWL26d) on whether pairs of medicines are the same, to help check how Brown Bag matches them. Every patient in it is made up, and some answers are better than none.
