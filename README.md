@@ -21,7 +21,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 - **It points out what to ask about.** Two medicines with the same ingredient, two of the same kind, or one that matches an allergy on your list get a note to ask your pharmacist.
 - **You share it with a QR code.** Staff scan it and type a 6-digit code you tell them. A backup code works with no signal.
 
-*Brown Bag works only with made-up test patients for now, on Epic's and SMART Health IT's test systems. It isn't a medical device and doesn't give medical advice.*
+*For test patients only right now. Brown Bag isn't a medical device and doesn't give medical advice.*
 
 **On this page:** [Front end](#front-end-what-people-see) · [Back end](#back-end-what-happens-behind-the-screen) · [Standards](#standards) · [About the project](#about-the-project) · [What's next](#whats-next) · [Questions and comments](#questions-and-comments) · [Course requirements](#course-requirements)
 
@@ -80,7 +80,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 **The work behind it**
 - **Clinical design.** As a nurse, I decided which disagreements the patient is asked about and what staff see first.
-- **Interoperability.** Two health systems connected through SMART on FHIR, with records that code and describe the same medicine differently.
+- **Interoperability.** Two test systems connected through SMART on FHIR, Epic's and SMART Health IT's, with records that code and describe the same medicine differently.
 - **Testing at scale.** The merged lists come from <!-- showcase-detail -->1,675 test patients and cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
 
