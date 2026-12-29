@@ -125,9 +125,9 @@ Questions, ideas, or a mistake on this page? [Open an issue](https://github.com/
 <summary><strong>How to launch it</strong></summary>
 
 1. Open the demo link at the top of this page. Brown Bag opens as Miley, a made-up patient, beside its four steps, or under them on a phone.
-2. Press **Connect** next to **Valley Clinic**, a made-up second clinic, then press **Done**.
+2. Press **Connect** under **Valley Clinic**, a made-up second clinic, then press **Done** at the top.
 3. Press **My medicines**. It asks about where the two clinics disagree. Answer a question, or press **Do this later**.
-4. Press **Done**, then **Show my QR code**.
+4. Press **Done** at the top right, then **Show my QR code**.
 5. Press **Open the nurse's screen**. The 6 digits are already typed, so press **Open the list**.
 6. When you're done, open the tab on the left edge and press **Delete Session**.
 
