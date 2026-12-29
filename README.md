@@ -4,22 +4,15 @@
 
 ### Every pill bottle, without the bag.
 
-*By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)*
+Your doctor, hospital and pharmacy each keep their own list of your medicines, and they rarely match. Brown Bag puts them in one list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
 
-**Designed by a registered nurse** with 12+ years of experience and HL7's FHIR App Builder Credential, finishing a master's in Health Information Management (informatics and data analytics). Also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
+[<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb) [<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
-[<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)\
-*Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The page shows you each step. Not loading? All three seats may be taken. Try again in 15 minutes, or watch the video. Brown Bag's code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.*
+*Made-up patient. Open 8 AM to midnight Central, 15 minutes a visit. If it doesn't load, all three seats may be taken, so try again in 15 minutes.*
 
-[<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
+**By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
 
-## Why Brown Bag?
-
-Your doctor, hospital and pharmacy each keep their own list of your medicines, and they rarely match. **Bringing them together is where the magic happens.** Brown Bag puts them in one clear list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
-
-The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
-
-**Tested so far:** <!-- showcase-stats -->_4,252 automated tests, run on every change to the app · <ins>141,448</ins> merged lists from 1,675 test patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
+**Tested:** <!-- showcase-stats -->4,252 automated tests · <ins>141,448</ins> merged lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -81,10 +74,14 @@ Brown Bag runs in the browser, with no server of its own.
 
 Medicine lists that don't match are how mistakes happen at a new visit, a hospital stay or the pharmacy counter. I built Brown Bag for the patient and for whoever checks their medicines.
 
+The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
+
+**Who made it.** I'm finishing a master's in Health Information Management (informatics and data analytics). I'm also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
+
 **The work behind it**
 - **Clinical design.** As a nurse, I decided which disagreements the patient is asked about and what staff see first.
 - **Interoperability.** Two health systems connected through SMART on FHIR, with records that code and describe the same medicine differently.
-- **Testing at scale.** Each made-up patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
+- **Testing at scale.** The merged lists come from <!-- showcase-detail -->1,675 test patients and cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
 
 **Design choices**
