@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_4,252 automated tests, run on every change to the app · 141,448 merged lists from 1,675 made-up patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
+**Tested so far:** <!-- showcase-stats -->_4,252 automated tests, run on every change to the app · <ins>141,448</ins> merged lists from 1,675 test patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
