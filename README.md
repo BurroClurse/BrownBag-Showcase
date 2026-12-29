@@ -43,7 +43,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 ## Back end: what happens behind the screen
 
-Brown Bag runs in the browser, with no server of its own.
+Brown Bag runs in the browser, with no public server of its own. The test server that sends out the app also holds a check-in code's locked copy, for up to 15 minutes.
 
 1. **Retrieve.** The patient signs in to each health system with SMART on FHIR and OAuth 2.0. Brown Bag reads prescriptions, reported medicines, allergies and pharmacy claims through FHIR R4 APIs, and never writes anything back.
 2. **Reconcile.** Medicines are matched across places by RxNorm code, ingredients and form, with help from RxNav, the National Library of Medicine's lookup, which also turns pharmacy package codes (NDC) into RxNorm. A near match gets a note, never a join. A record with no code joins only after the patient confirms the medicine RxNav found for its name. What each source sent is kept.
@@ -86,14 +86,14 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
 
 **Design choices**
-- **No Brown Bag server,** so there's no central store of patients' lists to breach.
+- **No central store of patients' lists to breach.** The list stays on the phone. A shared copy is locked before it leaves, and the server holding it never gets the key.
 - **Read only,** and only the kinds of records it uses.
 - **The key stays in the QR code,** so the host never sees the list, and a photo of the health link's code isn't enough without the 6 digits.
 - **The patient decides.** The app can't know which dose is right, and the patient usually can.
 
 **What was hard.** Matching one medicine across health systems was the hardest part. The same medicine has many names and codes, and even coded records produce differences that pharmacists disagree on. Fitting a whole list in one QR code was hard too, so the backup code trims it and says what it trimmed.
 
-**Limits.** The health link uses the course's demo host, api.vaxx.link, for now. The backup code works with no signal, so nothing limits guesses at its 6 digits. Brown Bag doesn't read a patient's list of health problems, only a reason written on a prescription, and accessibility has only had spot checks. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks and approval to connect to real health systems.
+**Limits.** The health link uses the course's demo host, api.vaxx.link, and the check-in code works only on the test server, for now. The backup code works with no signal, so nothing limits guesses at its 6 digits. Brown Bag doesn't read a patient's list of health problems, only a reason written on a prescription, and accessibility has only had spot checks. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks and approval to connect to real health systems.
 
 **Tools and AI.** I built it with an AI coding assistant, Claude Code, and approved every decision. I checked the work with automated tests, hand checks, HL7's validator and a standards review. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
@@ -181,7 +181,7 @@ Brown Bag uses only made-up patients. Tokens are kept encrypted on the phone and
 <details markdown="1">
 <summary><strong>Requirement 6: Kill the Clipboard</strong></summary>
 
-The QR code is a SMART Health Link to an International Patient Summary. CMS asks for a QR code and a SMART Health Link that carry FHIR records. Brown Bag's opens in the course's viewer and in [CMS's open-source reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader), which unlocks every file in it. The patient stops writing their medicines from memory, and nobody can open the list without the code and the 6 digits. A second code, the check-in code, follows the [draft format](https://ktc-spec.github.io/) the Kill the Clipboard work group is writing, for test patients. It's a draft, and CMS hasn't reviewed or approved Brown Bag's version. Neither code has been tried with a real EHR yet. [What's next](#whats-next) has the plans.
+The QR code is a SMART Health Link to an International Patient Summary. CMS asks for a QR code and a SMART Health Link that carry FHIR records. Brown Bag's opens in the course's viewer and in [CMS's open-source reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader), which unlocks every file in it. The patient stops writing their medicines from memory, and nobody can open the health link without its QR code and the 6 digits. A second code, the check-in code, follows the [draft format](https://ktc-spec.github.io/) the Kill the Clipboard work group is writing, for test patients. It's a draft, and CMS hasn't reviewed or approved Brown Bag's version. Neither code has been tried with a real EHR yet. [What's next](#whats-next) has the plans.
 
 [Watch it in the video, 5:18](https://www.youtube.com/watch?v=m-BcCwafits&t=318s)
 
