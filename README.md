@@ -9,7 +9,7 @@
 **Designed by a registered nurse** with 12+ years of experience and HL7's FHIR App Builder Credential, finishing a master's in Health Information Management (informatics and data analytics). Also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
 
 [<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)\
-*Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The steps are under [Course requirements](#course-requirements). Brown Bag's code is private.*
+*Streams from a server with a made-up patient, daily, 8 AM to midnight Central, 15 minutes a visit. The page shows you each step. Not loading? All three seats may be taken. Try again in 15 minutes, or watch the video. Brown Bag's code is private.*
 
 [<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
-**Tested so far:** <!-- showcase-stats -->_4,239 automated tests, run on every change to the app · 141,448 merged lists from 1,675 made-up patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
+**Tested so far:** <!-- showcase-stats -->_4,252 automated tests, run on every change to the app · 141,448 merged lists from 1,675 made-up patients · 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-stats -->. Its files pass the validator from HL7, which writes the FHIR standard, with 0 errors. Its QR code opens in the [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader) from CMS, which runs Medicare._
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -124,11 +124,11 @@ Questions, ideas, or a mistake on this page? [Open an issue](https://github.com/
 <details markdown="1">
 <summary><strong>How to launch it</strong></summary>
 
-1. Open the demo link at the top of this page and wait for the start page.
-2. Press the button with Miley's name on it. For the lock, choose **Use a password instead**, type four words like brown bag demo lock in both boxes, then press **Save password**.
-3. Under **Add another**, press **Connect** on **Valley Clinic**, a made-up second clinic, then press **Done**.
-4. **My medicines** shows Miley's allergies and medicines from both places. **Check them** asks about where they disagree.
-5. To see what staff see, press **Show my QR code**, then **Show 6-digit code**. Press **Share** ▸ **Send the link** ▸ **Copy link**, close Brown Bag with its **X**, then press **Open the staff page** and type the 6 digits.
+1. Open the demo link at the top of this page. Brown Bag opens as Miley, a made-up patient, beside its four steps, or under them on a phone.
+2. Press **Connect** next to **Valley Clinic**, a made-up second clinic, then press **Done**.
+3. Press **My medicines**. It asks about where the two clinics disagree. Answer a question, or press **Do this later**.
+4. Press **Done**, then **Show my QR code**.
+5. Press **Open the nurse's screen**. The 6 digits are already typed, so press **Open the list**.
 6. When you're done, open the tab on the left edge and press **Delete Session**.
 
 There are no settings to enter. Scanning the QR code with your own phone won't work in the demo.
