@@ -12,7 +12,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 **By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
 
-**Tested:** <!-- showcase-stats -->4,326 automated tests · <ins>141,448</ins> merged lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)
+**Tested:** <!-- showcase-stats -->_4,326 automated tests · <ins>141,448</ins> merged med lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -82,7 +82,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 **The work behind it**
 - **Clinical design.** As a nurse, I decided which disagreements the patient is asked about and what staff see first.
 - **Interoperability.** Two test systems connected through SMART on FHIR, Epic's and SMART Health IT's, with records that code and describe the same medicine differently.
-- **Testing at scale.** The merged lists come from <!-- showcase-detail -->1,675 test patients and cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
+- **Testing at scale.** The merged med lists come from <!-- showcase-detail -->1,675 test patients and cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
 
 **Design choices**
