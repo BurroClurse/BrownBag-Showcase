@@ -12,7 +12,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 **By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
 
-**Tested:** <!-- showcase-stats -->4,252 automated tests · <ins>141,448</ins> merged lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)
+**Tested:** <!-- showcase-stats -->4,326 automated tests · <ins>141,448</ins> merged lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -32,6 +32,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 - **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from, and what the medicine is for when they tap to see it and the record says. They can mark one As needed or Not taking, or add their own.
 - Where the records disagree, Brown Bag asks which is right.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
 - **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code, then swiping it away, crumpled into the bag."><br>&nbsp;
+- **Check-in code**, under Share, is a second kind of code, for a clinic's own system. It has no 6 digits, so it warns first, works for 15 minutes, and shows the patient each time it's opened.
 - **Delete my data** switches off health links and ends sign-ins, then erases the list.<br><img src="assets/readme-tour-4.gif" width="160" vspace="6" alt="Tour, part 4: More options, Your data, then deleting everything on this phone.">
 
 **The person checking medicines**
@@ -100,7 +101,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 [CMS's Kill the Clipboard initiative](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard) wants patients to share their records with a QR code instead of filling in the same form at every visit. Brown Bag does that for medicines and allergies. Planned, not built yet:
 - **Straight into a chart.** Testing the IPS file with an EHR that can bring it in, so nobody retypes it.
-- **My own health link host,** which would show the patient each time their list is opened.
+- **My own health link host,** so either code opens anywhere, and the patient sees each time their list is opened.
 - **Proving who the patient is,** with an ID.me check, and a CMS Aligned Network to reach real hospitals.
 - **More records.** Medicare Part D fills (waiting on Medicare's approval), Oracle Health's sandbox and a clinic's visit summary.
 - **The rest of the clipboard,** like health history and the insurance card.
@@ -180,7 +181,7 @@ Brown Bag uses only made-up patients. Tokens are kept encrypted on the phone and
 <details markdown="1">
 <summary><strong>Requirement 6: Kill the Clipboard</strong></summary>
 
-The QR code is a SMART Health Link to an International Patient Summary. CMS asks for a QR code and a SMART Health Link that carry FHIR records. Brown Bag's opens in the course's viewer and in [CMS's open-source reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader), which unlocks every file in it. The patient stops writing their medicines from memory, and nobody can open the list without the code and the 6 digits. It hasn't been tried with a real EHR yet. [What's next](#whats-next) has the plans.
+The QR code is a SMART Health Link to an International Patient Summary. CMS asks for a QR code and a SMART Health Link that carry FHIR records. Brown Bag's opens in the course's viewer and in [CMS's open-source reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader), which unlocks every file in it. The patient stops writing their medicines from memory, and nobody can open the list without the code and the 6 digits. A second code, the check-in code, follows the [draft format](https://ktc-spec.github.io/) the Kill the Clipboard work group is writing, for test patients. It's a draft, and CMS hasn't reviewed or approved Brown Bag's version. Neither code has been tried with a real EHR yet. [What's next](#whats-next) has the plans.
 
 [Watch it in the video, 5:18](https://www.youtube.com/watch?v=m-BcCwafits&t=318s)
 
