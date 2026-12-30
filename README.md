@@ -84,9 +84,9 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 **Who made it.** I'm finishing a master's in Health Information Management (informatics and data analytics). I'm also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
 
 **The work behind it**
-- **Clinical design.** As a nurse, I decided which disagreements the patient is asked about and what staff see first.
-- **Interoperability.** Two test systems connected through SMART on FHIR, Epic's and SMART Health IT's, with records that code and describe the same medicine differently.
-- **Testing at scale.** The merged med lists come from <!-- showcase-detail -->1,675 test patients and cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each patient's records are paired with a second clinic's changed copy: a brand name for the generic, another strength or schedule, a stopped prescription or a missing code. The test checks the list, the QR codes and the patient summary, and runs again every week.
+- **Clinical design.** As a nurse, I know what's prescribed isn't always what's taken, so Brown Bag asks. It also knows when not to: if the label says 1 to 2 tablets, taking 2 is fine, but taking 3 gets a question.
+- **Interoperability.** Brown Bag connects to Epic's and SMART Health IT's test systems through SMART on FHIR and matches their medicines by RxNorm code, ingredient and form. The list goes out as an International Patient Summary, which CMS's own reader has opened.
+- **Testing at scale.** <!-- showcase-detail -->163,261 merged med lists from 1,675 test patients cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each pairs a patient's records with a second clinic's changed copy: a brand name, another strength or schedule, a stopped prescription or a missing code. Every week, the test checks the list, QR codes and patient summary again.
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
 
 **Design choices**
