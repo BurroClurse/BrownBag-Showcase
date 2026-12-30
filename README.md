@@ -22,6 +22,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 - **It points out what to ask about.** Two medicines with the same ingredient, two of the same kind, or one that matches an allergy on your list get a note to ask your pharmacist.
 - **You share it with a QR code.** Staff scan it and type a 6-digit code you tell them.
 - **It works with no signal.** Your saved list still opens, you can add or change a medicine, and a backup QR code holds the list itself. When you're back online and still signed in, Brown Bag checks your connected places for changes by itself. It also looks up any medicine you typed while offline.
+- **Built to be accessible.** It works with the phone's largest text and is being built to the WCAG 2.2 AA standard. It's had spot checks with VoiceOver and TalkBack, and a full audit comes before real patients.
 
 *For test patients only right now. Brown Bag isn't a medical device and doesn't give medical advice.*
 
