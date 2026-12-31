@@ -1,19 +1,19 @@
 # Brown Bag
 
-<img src="assets/BrownBagLogoReadme.png" alt="Brown Bag logo" width="320">
+<picture><source media="(min-width: 1200px)" srcset="assets/showcase-question.png" width="344"><img align="right" src="assets/showcase-clear.png" alt="Brown Bag asking how often you take methotrexate. One place says 4 tablets once a week, the other says 4 tablets once a day. Once a week is chosen."></picture><img src="assets/BrownBagLogoReadme.png" alt="Brown Bag logo" width="200">
 
 ### Every pill bottle, without the bag.
 
-Your doctor, hospital and pharmacy each keep their own list of your medicines, and they rarely match. Brown Bag puts them in one list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
+Your doctor, hospital and pharmacy each keep their own list of your medicines, and they often don't match. Brown Bag puts them in one list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
 
 [<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)<br>
-*Runs on a virtual machine with a made-up patient. Open 8 AM to midnight Central, 15 minutes a visit. Not loading? All three seats may be full, so try again soon.*
+*Runs on a virtual machine with a made-up patient, nothing to install. Open 8 AM to midnight Central. If it's full, try again in 15 minutes.*
 
 [<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
-**By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
+**Hiring, or interested in using it?** Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough. I'm **[Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential.
 
-**Tested:** <!-- showcase-stats -->_4,378 automated tests · <ins>163,261</ins> merged med lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested:** <!-- showcase-stats -->_4,379 automated tests · **163,261** medicine lists checked<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -100,7 +100,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 **Limits.** The health link uses the course's demo host, api.vaxx.link, and the check-in code works only on the test server, for now. The backup code works with no signal, so nothing limits guesses at its 6 digits. Brown Bag doesn't read a patient's list of health problems, only a reason written on a prescription, and accessibility has only had spot checks. Before real patients could use it, it would need its own hosting, outside security and privacy reviews, identity checks and approval to connect to real health systems.
 
-**Tools and AI.** I built it with an AI coding assistant, Claude Code, and approved every decision. I checked the work with automated tests, hand checks, HL7's validator and a standards review. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
+**Tools and AI.** I built it with an AI coding assistant, Claude Code, and approved every decision. The code is private. I checked the work with automated tests, hand checks, HL7's validator and a standards review. I also built an [interactive SMART on FHIR lab](https://burroclurse.github.io/SMART-on-FHIR-Interactive-Lab/) to practice each step.
 
 ## What's next
 
