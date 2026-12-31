@@ -19,7 +19,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. The same medicine shows once, so Zoloft and sertraline are one card.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time, like how much you take or whether you still take it. "I'm not sure" is always an answer.
-- **It flags what needs a pharmacist.** Duplicate ingredients, overlapping drug classes, blood pressure medicines that usually aren't taken together, and matches to your allergies each get a note to ask before taking them.
+- **It flags what needs a second look.** Duplicate ingredients, overlapping drug classes, blood pressure medicines that usually aren't taken together, and matches to your allergies each get a note to ask a pharmacist or provider before taking them.
 - **You share it with a QR code.** Staff scan it and type a 6-digit code you tell them.
 - **It works with no signal.** Your saved list still opens, you can add or change a medicine, and a backup QR code holds the list itself. When you're back online and still signed in, Brown Bag checks your connected places for changes by itself. It also looks up any medicine you typed while offline.
 - **Built to be accessible.** It works with the phone's largest text and is being built to the WCAG 2.2 AA standard. It's had spot checks with VoiceOver and TalkBack, and a full audit comes before real patients.
