@@ -7,9 +7,9 @@
 Your doctor, hospital and pharmacy each keep their own list of your medicines, and they rarely match. Brown Bag puts them in one list on your phone, asks you about anything that doesn't line up, and shares it by QR code.
 
 [<img src="assets/showcase-button-try.png" width="320" alt="Try Brown Bag (test patients only)">](https://brownbag-demo.northcentralus.cloudapp.azure.com/#/cast/82e03ee57abd8bd88cfe7190fa06d6eb)<br>
-[<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
+*Runs on a virtual machine with a made-up patient. Open 8 AM to midnight Central, 15 minutes a visit. Not loading? All three seats may be full, so try again soon.*
 
-*Made-up patient. Open 8 AM to midnight Central, 15 minutes a visit. If it doesn't load, all three seats may be taken, so try again in 15 minutes.*
+[<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
 **By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
 
