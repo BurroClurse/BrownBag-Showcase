@@ -112,7 +112,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 - **Leaving a medicine out for privacy,** with a note so staff know something was left out.
 
 **Can you help?**
-- **Pharmacists:** [answer a short form](https://tally.so/r/RWL26d) on whether pairs of medicines are the same, to help check how Brown Bag matches them. Every patient in it is made up, and some answers are better than none.
+- **Pharmacists:** [answer a short form](https://tally.so/r/RWL26d) on whether pairs of medicines are the same, to help check how Brown Bag matches them. Every patient in it is made up, and some answers are better than none. Thank you to the pharmacist who answered all 30 pairs on December 30, 2026. Your answers and notes were really helpful.
 - **EHR teams:** I'm looking for one that can bring in an IPS file. [Get in touch](#questions-and-comments).
 
 ## Questions and comments
