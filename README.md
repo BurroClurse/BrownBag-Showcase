@@ -11,6 +11,8 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 [<img src="assets/showcase-button-video.png" width="260" alt="Watch the demo, 8 minutes">](https://www.youtube.com/watch?v=m-BcCwafits)
 
+<picture><source media="(max-width: 1199px)" srcset="assets/showcase-question-below.png" width="316"><img src="assets/showcase-clear.png" alt=""></picture>
+
 **Hiring, or interested in using it?** Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough. I'm **[Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential.
 
 **Tested:** <!-- showcase-stats -->_4,379 automated tests · **163,261** medicine lists checked<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
