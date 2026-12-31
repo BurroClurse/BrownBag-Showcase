@@ -81,6 +81,8 @@ Brown Bag runs in the browser, with no public server of its own. The test server
 
 Medicine lists that don't match are how mistakes happen at a new visit, a hospital stay or the pharmacy counter. I built Brown Bag for the patient and for whoever checks their medicines.
 
+It also works toward a goal of [CMS's Kill the Clipboard initiative](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard): no more filling in the same form at every visit. Brown Bag does that for medicines and allergies, with a QR code.
+
 The name comes from the "brown bag" review, where you bring every pill bottle to your pharmacist or doctor.
 
 **Who made it.** I'm finishing a master's in Health Information Management (informatics and data analytics). I'm also a clinical expert testing healthcare AI and the developer of [Peregrine](https://apps.apple.com/app/id6773954254), on the App Store.
@@ -106,13 +108,19 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 ## What's next
 
-[CMS's Kill the Clipboard initiative](https://www.cms.gov/health-tech-ecosystem/early-adopters/kill-the-clipboard) wants patients to share their records with a QR code instead of filling in the same form at every visit. Brown Bag does that for medicines and allergies. Planned, not built yet:
+What I'm planning or considering, none of it built yet:
 - **Straight into a chart.** Testing the IPS file with an EHR that can bring it in, so nobody retypes it.
 - **My own health link host,** so either code opens anywhere, and the patient sees each time their list is opened.
 - **Proving who the patient is,** with an ID.me check, and a CMS Aligned Network to reach real hospitals.
 - **More records.** Medicare Part D fills (waiting on Medicare's approval), Oracle Health's sandbox and a clinic's visit summary.
-- **The rest of the clipboard,** like health history and the insurance card.
+- **The rest of the clipboard form,** like health history and the insurance card.
 - **Leaving a medicine out for privacy,** with a note so staff know something was left out.
+- **Scanning pill bottles.** Point the camera at a bottle to fill in a medicine, so over-the-counter medicines and ones paid for in cash are easier to add.
+- **A list for someone else,** like a caregiver keeping a parent's medicines, on the same phone.
+- **Asking to fix a wrong record.** The patient asks the clinic to correct it, and the clinic decides.
+- **Reminders** before an appointment, possibly from the patient's own calendar if they allow it, or when a health record disconnects and the list could fall behind.
+- **Vitamins and supplements,** read, matched and joined as fully as prescriptions.
+- **Apple Health.** Bringing in the hospital records already linked on an iPhone, without signing in to each one again.
 
 **Can you help?**
 - **Pharmacists:** [answer a short form](https://tally.so/r/RWL26d) on whether pairs of medicines are the same, to help check how Brown Bag matches them. Every patient in it is made up, and some answers are better than none. Thank you to the pharmacist who answered all 30 pairs on December 30, 2026. Your answers and notes were really helpful.
