@@ -15,7 +15,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 **Hiring, or interested in using it?** Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough. I'm **[Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential.
 
-**Tested:** <!-- showcase-stats -->_4,396 automated tests · **163,261** medicine lists checked<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested:** <!-- showcase-stats -->_4,397 automated tests · **163,261** medicine lists checked<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
@@ -44,6 +44,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 - They scan the QR code, type the 6 digits and see the allergies and medicines, each with its source and date. The patient's answers come first, with what each record said, then what's still open.
 - **Save patient summary** gives them a standard health record file, an International Patient Summary (IPS).
 - **Save the PDF**, from a check-in code, gives them a copy to keep. [See an example](assets/check-in-example.pdf) for Miley, a made-up patient.
+- **Print this list** puts it on paper in large type, with the patient's name on every page. [See a printout](assets/printout-example.pdf) for Miley.
 
 [Watch the whole tour](https://burroclurse.github.io/BrownBag-Showcase/media/brownbag-tour.mp4) (1¾ minutes, no sound, with a made-up test patient)
 
