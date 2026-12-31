@@ -13,13 +13,13 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 
 **By [Tyler Beattie](https://www.linkedin.com/in/tyler-beattie-b09702b9)**, a registered nurse with 12+ years of experience and HL7's FHIR App Builder Credential. The code is private. Hiring, or interested in using it? Message me on [LinkedIn](https://www.linkedin.com/in/tyler-beattie-b09702b9) for a live walkthrough.
 
-**Tested:** <!-- showcase-stats -->_4,368 automated tests · <ins>163,261</ins> merged med lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
+**Tested:** <!-- showcase-stats -->_4,376 automated tests · <ins>163,261</ins> merged med lists<!-- /showcase-stats --> · 0 errors from HL7's validator · opens in CMS's [Kill the Clipboard reader](https://github.com/CMSgov/kill-the-clipboard-qr-code-reader)_
 
 <img src="assets/readme-tour-1.gif" width="160" vspace="6" alt="Tour, part 1: unlocking with the password, then the connected places in Health records."><br>
 **What it does**
 - **One list from many.** It reads your prescriptions and allergies from each health system you sign in to, plus pharmacy pickups where a source shares them. The same medicine shows once, so Zoloft and sertraline are one card.
 - **You settle what the records disagree on.** Brown Bag asks one plain question at a time, like how much you take or whether you still take it. "I'm not sure" is always an answer.
-- **It points out what to ask about.** Two medicines with the same ingredient, two of the same kind, or one that matches an allergy on your list get a note to ask your pharmacist.
+- **It flags what needs a pharmacist.** Duplicate ingredients, overlapping drug classes, blood pressure medicines that usually aren't taken together, and matches to your allergies each get a note to ask before taking them.
 - **You share it with a QR code.** Staff scan it and type a 6-digit code you tell them.
 - **It works with no signal.** Your saved list still opens, you can add or change a medicine, and a backup QR code holds the list itself. When you're back online and still signed in, Brown Bag checks your connected places for changes by itself. It also looks up any medicine you typed while offline.
 - **Built to be accessible.** It works with the phone's largest text and is being built to the WCAG 2.2 AA standard. It's had spot checks with VoiceOver and TalkBack, and a full audit comes before real patients.
@@ -85,6 +85,7 @@ The name comes from the "brown bag" review, where you bring every pill bottle to
 
 **The work behind it**
 - **Clinical design.** As a nurse, I know what's prescribed isn't always what's taken, so Brown Bag asks. It also knows when not to: if the label says 1 to 2 tablets, taking 2 is fine, but taking 3 gets a question.
+- **Ongoing pharmacist review.** Brown Bag's matching is being tested against pharmacists' judgment on 30 high-risk and look-alike medication pairs, answered blind to what the app does. The first review added safety checks for ACE inhibitor and ARB duplication and for medicines a clinic sends without a code. [Pharmacists can add theirs](https://tally.so/r/RWL26d).
 - **Interoperability.** Brown Bag connects to Epic's and SMART Health IT's test systems through SMART on FHIR and matches their medicines by RxNorm code, ingredient and form. The list goes out as an International Patient Summary, which CMS's own reader has opened.
 - **Testing at scale.** <!-- showcase-detail -->163,261 merged med lists from 1,675 test patients cover 69 ways records can differ, across 34 [MedTax](https://doi.org/10.1016/j.sapharm.2019.04.005) error types<!-- /showcase-detail -->. Each pairs a patient's records with a second clinic's changed copy: a brand name, another strength or schedule, a stopped prescription or a missing code. Every week, the test checks the list, QR codes and patient summary again.
 - **Privacy and security.** Encryption on the phone, passkeys, and links that expire.
