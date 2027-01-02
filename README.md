@@ -35,6 +35,7 @@ Your doctor, hospital and pharmacy each keep their own list of your medicines, a
 **The patient**
 - They set a passkey (Face ID or a fingerprint) or a password, then connect a health record. If its name or birth date doesn't match theirs, Brown Bag asks before keeping anything.
 - **My medicines** shows allergies first, then the medicines from every source on one list (medication reconciliation). Each card says where it came from, and what the medicine is for when they tap to see it and the record says. They can mark one As needed or Not taking, say why they stopped if they want staff to know, or add their own.
+- **What is this medicine?** opens that medicine's page on MedlinePlus, the National Library of Medicine's site for patients. MedlinePlus sees which medicine, but not their name or list.
 - Where the records disagree, Brown Bag asks which is right.<br><img src="assets/readme-tour-2.gif" width="160" vspace="6" align="top" alt="Tour, part 2: answering a question where the records disagree."><br>&nbsp;
 - **Show my QR code** opens the health link, or the backup code with no signal.<br><img src="assets/readme-tour-3.gif" width="160" vspace="6" align="top" alt="Tour, part 3: making a new health link and its 6-digit code, then swiping it away, crumpled into the bag."><br>&nbsp;
 - **Check-in code**, under Share, is a second kind of code, for a clinic's own system. It has no 6 digits, so it warns first, works for 15 minutes, and shows the patient each time it's opened.
